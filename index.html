@@ -21,8 +21,9 @@ h2,h3{color:var(--sun)}
 .in2 h3{margin:0 0 8px;font-size:21px}
 a{color:var(--red)}
 
-nav{position:sticky;top:0;z-index:9;background:none;padding:0;pointer-events:none}
-.row{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:2px 0}nav a{pointer-events:auto}
+nav{position:sticky;top:0;z-index:9;background:none;padding:0;pointer-events:auto;max-width:100%}
+.row{display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;max-width:100%;min-width:0;scrollbar-width:none;padding:2px 0;pointer-events:auto;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.row::-webkit-scrollbar{display:none}nav a{pointer-events:auto}
 .row.main{position:relative;z-index:2;padding:8px 14px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .row.sub{position:relative;z-index:1;padding:8px 14px;background:color-mix(in srgb,var(--bg) 62%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
 @keyframes subIn{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
@@ -579,9 +580,21 @@ function go(id,sc){
   document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==t[2][si][1]);
   const slide=prevT!==null&&ti!==prevT;prevT=ti;
   document.getElementById('nav').innerHTML='<div class="row main">'+T.map((x,i)=>`<a class="${i==ti?'on':''}" href="#${x[2][0][1]}"><span class="ico">${x[1]}</span><span>${x[0]}</span></a>`).join('')+'</div>'+(t[2].length>1?'<div class="row sub'+(slide?' slide':'')+'">'+t[2].map((s,j)=>`<a style="--i:${j}" class="${j==si?'on':''}" href="#${s[1]}">${s[0]}</a>`).join('')+'</div>':'');
-  document.querySelectorAll('nav .on').forEach(a=>a.scrollIntoView({inline:'center',block:'nearest'}));
+  document.querySelectorAll('nav .on').forEach(a=>{
+    const row=a.parentElement;
+    const r=row.getBoundingClientRect(), b=a.getBoundingClientRect();
+    row.scrollLeft+=b.left-r.left+(b.width-r.width)/2;
+  });
   if(sc)document.querySelector('main').scrollIntoView();
 }
+document.getElementById('nav').addEventListener('wheel',e=>{
+  const row=e.target.closest('.row');
+  if(!row||e.ctrlKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return;
+  const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?row.clientWidth:1);
+  const next=Math.max(0,Math.min(row.scrollWidth-row.clientWidth,row.scrollLeft+delta));
+  if(Math.abs(next-row.scrollLeft)>0.5){e.preventDefault();row.scrollLeft=next;}
+},{passive:false});
+
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'ov',true));
 go(location.hash.slice(1)||'ov',false);
 
