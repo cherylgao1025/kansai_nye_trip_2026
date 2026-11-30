@@ -248,9 +248,11 @@ h2:before{width:26px;height:26px;background-image:none}
 </style>
 <style>
 #nav .row.main a{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
-#nav .tx-tab-sorting{cursor:grabbing;scroll-behavior:auto!important}
-#nav .tx-tab-sorting a{transition:transform .15s,opacity .15s}
-#nav .tx-tab-picked{opacity:.76;transform:scale(1.04)!important;outline:2px dashed #129A9A;outline-offset:-2px;cursor:grabbing!important}
+</style>
+<style>.daily-food-heading{font-size:15px;color:var(--ink);margin:16px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}.daily-food-editor{margin-top:14px}.daily-food-editor h4{font-size:14px;margin:0}.daily-food-editor .tx-checklist-heading{margin-bottom:6px}</style><style>.day .daily-spot-card > details:first-of-type{border-top:0}.daily-food-editor .tx-checklist-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}.daily-food-editor .tx-checklist-heading h4{margin:0;line-height:1.4}.daily-food-editor .tx-checklist-heading .tx-checklist-edit{min-height:26px;padding:2px 9px;font-size:12px;line-height:1.25;border-radius:8px}.daily-food-editor{border-top:1px dashed var(--line);padding-top:10px}#info #stay{margin-top:28px}</style><style>
+.day .daily-timeline-card > h3{margin:0 0 8px;font-size:21px;color:var(--sun)}
+.day .daily-spot-card details p{margin-bottom:1px}
+.day .daily-spot-card details a.map{margin-top:0;vertical-align:top}
 </style>
 </head>
 <body>
@@ -334,19 +336,17 @@ h2:before{width:26px;height:26px;background-image:none}
 <section id="info"><h2>航班資訊</h2><p class="en">FLIGHT</p>
 <div class="card"><b class="serif">去程 12/31（四）・Peach 樂桃</b><div class="fl"><div><b>09:40</b><i>TPE 桃園</i></div><hr><i>2h30m</i><hr><div><b>13:10</b><i>KIX 關西 T2</i></div></div></div>
 <div class="card"><b class="serif">回程 1/4（一）・Peach 樂桃</b><div class="fl"><div><b>15:25</b><i>KIX 關西 T2</i></div><hr><i>3h30m</i><hr><div><b>17:55</b><i>TPE 桃園</i></div></div><p style="font-size:12px;color:var(--sub);margin:8px 0 0">日本時間比台灣快 1 小時，航班時間皆為當地時間。</p></div>
-</section><section id="stay"><h2>住宿資訊</h2><p class="en">STAY</p>
+<div id="stay"><h2>住宿資訊</h2><p class="en">STAY</p>
 <div class="card in2"><h3 style="margin:0 0 8px">レジデンス難波東 304</h3>
 <dl><dt>地址</dt><dd>〒542-0071 大阪府大阪市中央区道頓堀1丁目東6-24</dd><dt>入住</dt><dd>12/31 16:00 後・無鑰匙自助入住</dd><dt>退房</dt><dd>1/4 11:00 前</dd><dt>房型</dt><dd>3 樓私人公寓・1 雙人床＋2 雙人沙發床</dd><dt>交通</dt><dd>日本橋站步行 3 分・道頓堀 2 分・黑門市場 5–10 分・難波站 9–15 分</dd><dt>設備</dt><dd>免費便攜 Wi-Fi、空調暖氣、浴缸、浴室烘乾機、廚房、洗浴用品、毛巾</dd></dl>
 <div class="box">附近有 24 小時超市；車站有投幣置物櫃。房東可提供 JR 難波站後方行李寄存，須確認新年期間是否開放。</div>
-<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%80%EF%BC%91%E4%B8%81%E7%9B%AE%E6%9D%B1%EF%BC%96-24">在 Google Maps 開啟</a></div></section>
+<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%80%EF%BC%91%E4%B8%81%E7%9B%AE%E6%9D%B1%EF%BC%96-24">在 Google Maps 開啟</a></div></div></section>
 <div id="days"></div>
-<section id="snow"><h2>京都賞雪備案</h2><p class="en">SNOW PLAN</p>
-<div class="card"><div id="snowl"></div>
-<div class="box"><strong>調整原則</strong><br>北部山區下雪 → 貴船神社<br>市區積雪 → 金閣寺、清水寺<br>嵐山下雪 → 竹林、渡月橋<br>無降雪 → 維持原行程<br>大雪交通中斷 → 留在大阪市區<br>12 月下旬查看降雪預報及即時影像再決定。</div></div></section>
+
 <section id="cost"><h2>交通費用預估</h2><p class="en">TRANSPORT BUDGET・每人・日圓</p>
 <div class="card"><table><tr><td>關西機場來回</td><td>2,000–3,500</td></tr><tr><td>大阪天滿宮</td><td>500</td></tr><tr><td>住吉大社＋新世界</td><td>600–1,000</td></tr><tr><td>奈良來回</td><td>1,400–1,600</td></tr><tr><td>京都來回＋市區</td><td>1,600–2,200</td></tr><tr><td><b>每人合計</b></td><td><b>6,100–8,800</b></td></tr><tr><td><b>兩人合計</b></td><td><b>12,200–17,600</b></td></tr></table>
 <p style="font-size:13px;color:var(--sub)">不含計程車及額外賞雪行程。建議使用 ICOCA，暫不需 JR Pass 或大型周遊券。</p></div></section>
-<section id="food"><h2>美食清單</h2><p class="en">FOOD LIST</p><div class="card" id="foodl"></div></section>
+<div id="food" hidden><div id="foodl"></div></div>
 <section id="culture"><h2>新年文化備忘</h2><p class="en">NEW YEAR CULTURE</p><div class="card" id="cul"></div></section>
 <section id="notice"><h2>年末年始注意事項</h2><p class="en">HOLIDAY NOTES</p>
 <div class="card"><ul class="tl" id="hol"></ul><div class="box" id="holn"></div></div></section>
@@ -406,8 +406,11 @@ sp:[['黑門市場','黒門市場','大阪傳統市場：生魚片、海鮮丼�
 tr:'住宿 → 南海難波 → 空港急行／Rapi:t → 關西機場站 → 免費接駁巴士 → T2。預計 12:30 抵達。',
 no:'國際線報到截止 14:35，建議提前約 3 小時抵達，避開新年返程人潮。'}];
 
+D.find(d=>d.id==='d3').sp.push(['燒烤店：忍鬨','焼肉 忍鬨 大阪','大阪晚餐備選；分店與新年營業時間待確認。']);
+
+function foodSpot(s){return /^(年越蕎麥麵|大阪串炸|元喜神|中谷堂|燒烤店)/.test(s[0]);}
 document.getElementById('ovg').innerHTML=D.map(d=>`<a class="card ov" href="#${d.id}"><b>DAY ${d.n}｜${d.date}</b><h3>${d.t}</h3><p>${d.ov}</p></a>`).join('');
-document.getElementById('days').innerHTML=D.map(d=>`<section class="day" id="${d.id}"><div class="num">0${d.n}</div><div class="dt2">DAY ${d.n}｜${d.date}</div><h2>${d.t}</h2>${d.bg?`<span class="badge">${d.bg}</span>`:''}<p>${d.th}</p><div class="card"><b class="serif">時間安排</b><ul class="tl">${d.tl.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul></div><div class="card in2"><h3>景點與美食</h3>${d.sp.map(s=>`<details><summary><div>${s[0]}<span>${s[1]}</span></div></summary><p>${s[2]}</p><a class="map" target="_blank" rel="noopener" href="${M(s[1])}">地圖</a>${s[3]?` <a class="map" target="_blank" rel="noopener" href="https://${s[3]}">官網</a>`:''}</details>`).join('')}</div><div class="box"><strong>交通</strong><br>${d.tr.replace(/\n/g,'<br>')}</div><div class="box"><strong>備忘</strong> ${d.no}</div></section>`).join('');
+document.getElementById('days').innerHTML=D.map(d=>`<section class="day" id="${d.id}"><div class="num">0${d.n}</div><div class="dt2">DAY ${d.n}｜${d.date}</div><h2>${d.t}</h2>${d.bg?`<span class="badge">${d.bg}</span>`:''}<p>${d.th}</p><div class="card daily-timeline-card"><h3>行程時間軸</h3><ul class="tl">${d.tl.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul></div><div class="card in2 daily-spot-card"><h3>景點</h3>${d.sp.filter(s=>!foodSpot(s)).map(s=>`<details><summary><div>${s[0]}<span>${s[1]}</span></div></summary><p>${s[2]}</p><a class="map" target="_blank" rel="noopener" href="${M(s[1])}">地圖</a>${s[3]?` <a class="map" target="_blank" rel="noopener" href="https://${s[3]}">官網</a>`:''}</details>`).join('')}</div><div class="card in2 daily-spot-card"><h3>美食</h3>${d.sp.filter(foodSpot).map(s=>`<details><summary><div>${s[0]}<span>${s[1]}</span></div></summary><p>${s[2]}</p><a class="map" target="_blank" rel="noopener" href="${M(s[1])}">地圖</a>${s[3]?` <a class="map" target="_blank" rel="noopener" href="https://${s[3]}">官網</a>`:''}</details>`).join('')}<div class="daily-food-editor" id="food-${d.id}"><h4>想吃清單</h4><div class="daily-food-list" id="foodl-${d.id}"></div></div></div><div class="box"><strong>交通</strong><br>${d.tr.replace(/\n/g,'<br>')}</div><div class="box"><strong>備忘</strong> ${d.no}</div></section>`).join('');
 const skyTrigger = document.getElementById('sky-trigger');
 skyTrigger.addEventListener('click', () => {
   const night = skyTrigger.closest('.hero').classList.toggle('is-night');
@@ -468,6 +471,7 @@ flightButton.addEventListener('click', () => {
 });
 
 const snow=[['貴船神社','京都北部山區，朱紅燈籠石階與雪景。出町柳 → 叡山電鐵 → 貴船口 → 巴士 33 號；單程約 100–130 分，建議半天。山區有雪可取消伏見稻荷與清水寺改來此，大雪須確認電車巴士。'],['金閣寺','金色舍利殿與鏡湖池雪景。市區積雪時可改為上午金閣寺，再趕 13:00 八坂神社。'],['嵐山','竹林、渡月橋、天龍寺。不列固定行程，以免京都太緊湊，嵐山下雪再考慮。'],['鞍馬寺','可與貴船搭配，但積雪時不建議貿然走貴船與鞍馬間的山間步道。']];
+document.getElementById('d4').insertAdjacentHTML('beforeend', "<div id=\"snow\" style=\"margin-top:26px\"><h2>京都賞雪備案</h2><p class=\"en\">SNOW PLAN</p>\n<div class=\"card\"><div id=\"snowl\"></div>\n<div class=\"box\"><strong>調整原則</strong><br>北部山區下雪 → 貴船神社<br>市區積雪 → 金閣寺、清水寺<br>嵐山下雪 → 竹林、渡月橋<br>無降雪 → 維持原行程<br>大雪交通中斷 → 留在大阪市區<br>12 月下旬查看降雪預報及即時影像再決定。</div></div></div>");
 document.getElementById('snowl').innerHTML=snow.map((s,i)=>`<details><summary><div>備案${i+1}：${s[0]}</div></summary><p>${s[1]}</p></details>`).join('');
 
 // Local storage + cookie helper so state persists across app reopens
@@ -539,14 +543,13 @@ ck('todol','kx-todo',['大阪天滿宮 12/31 年末祭典完整時間','天滿�
 const ic=p=>`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
 const T=[
   ['每日行程',ic(`<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="2.4" fill="#D6B386" stroke="none"/>`),[['總覽','ov'],['Day 1','d1'],['Day 2','d2'],['Day 3','d3'],['Day 4','d4'],['Day 5','d5']]],
-  ['航班住宿',ic(`<path d="M21 3L3 10.5l6.5 2.5L12 19.5z"/><path d="M9.5 13L21 3"/><circle cx="18.5" cy="19" r="1.6" fill="#D6B386" stroke="none"/>`),[['航班','info'],['住宿','stay']]],
-  ['美食',ic(`<path d="M3 12h18a9 9 0 0 1-18 0z"/><path d="M8 3.5c-1 1.4 1 2.4 0 4M12 3.5c-1 1.4 1 2.4 0 4"/><path d="M15 8.5L20 3M17.2 9L21.5 4.8"/><circle cx="9" cy="14.8" r="1.7" fill="#D6B386" stroke="none"/>`),[['','food']]],
+  ['航班住宿',ic(`<path d="M21 3L3 10.5l6.5 2.5L12 19.5z"/><path d="M9.5 13L21 3"/><circle cx="18.5" cy="19" r="1.6" fill="#D6B386" stroke="none"/>`),[['航班住宿','info']]],
   ['確認清單',ic(`<rect x="5" y="4.5" width="14" height="17" rx="2.5"/><path d="M9 2.5h6v4H9z" fill="#D6B386"/><path d="M8.5 13l2.2 2.2 4.8-4.7M8.5 18h7"/>`),[['行李準備','pack'],['出發前確認','todo']]],
   ['旅行須知',ic(`<path d="M12 1.5v3M12 19.5v2"/><path d="M9 4.5h6M9 19.5h6"/><ellipse cx="12" cy="12" rx="6.5" ry="7.5"/><path d="M7 8.5h10M5.8 12h12.4M7 15.5h10" stroke-width="1.2"/><circle cx="12" cy="22.3" r="1.2" fill="#D6B386" stroke="none"/>`),[['交通費用','cost'],['新年文化','culture'],['假期注意','notice']]],
-  ['賞雪備案',ic(`<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2L3.8 16.8"/><path d="M9.8 4.5L12 6.5l2.2-2M9.8 19.5L12 17.5l2.2 2" stroke-width="1.4"/><circle cx="12" cy="12" r="1.9" fill="#D6B386" stroke="none"/>`),[['','snow']]]
 ];
 let prevT=null;
 function go(id,sc){
+  if(id==='stay')id='info';
   let ti=0,si=0;
   T.forEach((t,i)=>t[2].forEach((s,j)=>{if(s[1]===id){ti=i;si=j;}}));
   const t=T[ti];
@@ -621,7 +624,7 @@ nav a{flex-shrink:0}
 @media print{nav,.hero,footer,.tx-toast,.tx button,.tx .tx-actions{display:none!important}main{max-width:none}.tx{color:#000}.tx .card,.tx .tx-card{break-inside:avoid;box-shadow:none}}
 
 .tl .tx-itinerary-item{min-height:44px;padding-bottom:14px}
-.tl .tx-itinerary-item::before{display:none}
+.tl .tx-itinerary-item::before{display:block}
 .tl .tx-itinerary-text{display:block;min-height:44px;padding:3px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;line-height:1.6;cursor:pointer}
 .tl .tx-itinerary-text:focus-visible,.city-stamp:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .tl .tx-itinerary-text[aria-pressed="true"]{text-decoration:line-through;text-decoration-thickness:1px;color:var(--sub)}
@@ -649,7 +652,7 @@ nav a{flex-shrink:0}
 .tx.tx-step-maps{display:flex;flex-wrap:wrap;gap:6px 12px;margin:5px 0 0}
 .tx .tx-step-map-place{display:inline-flex;align-items:center;gap:5px;min-width:0}
 .tx .tx-step-map-name{font-size:13px;color:var(--sub)}
-.tx .tx-step-map-link{display:inline-flex;align-items:center;justify-content:center;min-height:30px;margin:0;padding:1px 10px;font-size:13px;line-height:1.5;cursor:pointer}
+.tx .tx-step-map-link{display:inline-flex;align-items:center;justify-content:center;min-height:22px;margin:0;padding:0 10px;font-size:11px;line-height:1.5;cursor:pointer}
 .tx.tx-day-tools h3{font-size:21px;margin:0 0 6px}
 .tx .tx-muted{font-size:14px;color:var(--sub);margin:6px 0 12px;line-height:1.7}
 .tx .tx-day-disclosure{padding:10px 0;border-top:1px dashed var(--line)}
@@ -744,7 +747,7 @@ nav a{flex-shrink:0}
 .tx .tx-fortune-details dd{margin:0}
 .tx .tx-capsule{width:64px;height:64px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:50%;background:linear-gradient(var(--sky) 0 48%,var(--card) 48% 52%,var(--tint) 52%);margin:2px auto 10px;transform:rotate(-18deg);box-shadow:inset 0 -6px 0 #eae0cd}
 .tx .tx-capsule span{font-size:26px;color:var(--ink);transform:rotate(18deg)}
-.tx .tx-task-text{padding:14px 18px;background:var(--tint);border-radius:14px;color:var(--ink);font-size:18px;font-weight:500;line-height:1.7;margin:10px 0}
+.tx .tx-task-text{padding:14px 18px;background:var(--tint);border-radius:14px;color:var(--ink);font-size:15px;font-weight:500;line-height:1.7;margin:10px 0}
 .tx .tx-check{display:flex;align-items:flex-start;gap:9px;margin:16px 0;font-size:15px;text-align:left;line-height:1.7;cursor:pointer}
 .tx .tx-check input{width:19px;height:19px;accent-color:var(--red);margin:3px 0 0;flex:none}
 .tx .tx-check[hidden]{display:none}
@@ -769,31 +772,31 @@ nav a{flex-shrink:0}
 .tx-checklist-feedback .tx-checklist-status{font-size:14px;line-height:1.65;overflow-wrap:anywhere}
 .tx-checklist-status:empty{display:none}
 .tx-checklist-feedback .tx-checklist-undo{min-height:36px;padding:4px 10px;font-size:13px}
-#foodl .tx-food-group{display:flex;align-items:center;gap:4px}
-#foodl .tx-food-add,#foodl .tx-checklist-remove{display:inline-grid;place-items:center;min-width:32px;min-height:36px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--red);font:500 19px/1 system-ui;cursor:pointer}
-#foodl .tx-food-add[hidden]{display:none}
-#foodl .tx-food-add:hover,#foodl .tx-checklist-remove:hover{background:var(--tint)}
-#foodl .tx-food-add:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-#foodl .tx-food-add,#foodl .tx-food-form{box-sizing:border-box;flex:0 0 auto;width:min(7.5rem,100%);height:42px;border-radius:99px}
-#foodl .tx-food-add{border:1px dashed var(--gold);background:var(--bg);font-size:20px}
-#foodl .tx-food-form{display:inline-flex;align-items:center;margin:0;padding:0 2px 0 10px;border:1px solid var(--red);background:var(--card)}
+:is(#foodl,.daily-food-list) .tx-food-group{display:flex;align-items:center;gap:4px}
+:is(#foodl,.daily-food-list) .tx-food-add,:is(#foodl,.daily-food-list) .tx-checklist-remove{display:inline-grid;place-items:center;min-width:32px;min-height:36px;padding:0;border:0;border-radius:99px;background:transparent;color:var(--red);font:500 19px/1 system-ui;cursor:pointer}
+:is(#foodl,.daily-food-list) .tx-food-add[hidden]{display:none}
+:is(#foodl,.daily-food-list) .tx-food-add:hover,:is(#foodl,.daily-food-list) .tx-checklist-remove:hover{background:var(--tint)}
+:is(#foodl,.daily-food-list) .tx-food-add:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+:is(#foodl,.daily-food-list) .tx-food-add,:is(#foodl,.daily-food-list) .tx-food-form{box-sizing:border-box;flex:0 0 auto;width:min(7.5rem,100%);height:42px;border-radius:99px}
+:is(#foodl,.daily-food-list) .tx-food-add{border:1px dashed var(--gold);background:var(--bg);font-size:20px}
+:is(#foodl,.daily-food-list) .tx-food-form{display:inline-flex;align-items:center;margin:0;padding:0 2px 0 10px;border:1px solid var(--red);background:var(--card)}
 .tx-food-form[hidden]{display:none!important}
-#foodl .tx-food-form input{width:0;flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
-#foodl .tx-food-form:focus-within{outline:2px solid var(--red);outline-offset:2px}
-#foodl .tx-food-save{align-self:stretch;min-width:36px;border:0;border-radius:99px;background:transparent;color:var(--red);font-size:18px;cursor:pointer}
-#foodl .tx-food-save:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
-@media print{#foodl .tx-food-add,#foodl .tx-food-form{display:none!important}}
-#food.tx-checklist-editing .tx-food-item{gap:0;border-radius:99px;border:1px solid var(--line);background:var(--tint)}
-#food.tx-checklist-editing .tx-food-item label{border:0;background:transparent;padding-right:0}
-#food.tx-checklist-editing .tx-food-item:has(input:checked){background:var(--ink);border-color:var(--ink)}
-#food.tx-checklist-editing .tx-food-item:has(input:checked) button{color:white}
-#food.tx-checklist-editing .tx-food-item:has(input:checked) button:hover{background:#ffffff24}
-#foodl .tx-checklist-tags{margin:6px 0 16px}
-#foodl .tx-checklist-tags:last-child{margin-bottom:0}
-#foodl .tx-food-item{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
-#foodl .tx-food-item label{position:relative;min-height:40px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
-#foodl.tx-checklist-list .tags input[type=checkbox]{display:block;position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-#foodl .tx-food-item label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+:is(#foodl,.daily-food-list) .tx-food-form input{width:0;flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:16px;color:var(--ink)}
+:is(#foodl,.daily-food-list) .tx-food-form:focus-within{outline:2px solid var(--red);outline-offset:2px}
+:is(#foodl,.daily-food-list) .tx-food-save{align-self:stretch;min-width:36px;border:0;border-radius:99px;background:transparent;color:var(--red);font-size:18px;cursor:pointer}
+:is(#foodl,.daily-food-list) .tx-food-save:focus-visible{outline:2px solid var(--red);outline-offset:-3px}
+@media print{:is(#foodl,.daily-food-list) .tx-food-add,:is(#foodl,.daily-food-list) .tx-food-form{display:none!important}}
+:is(#food,.daily-food-editor).tx-checklist-editing .tx-food-item{gap:0;border-radius:99px;border:1px solid var(--line);background:var(--tint)}
+:is(#food,.daily-food-editor).tx-checklist-editing .tx-food-item label{border:0;background:transparent;padding-right:0}
+:is(#food,.daily-food-editor).tx-checklist-editing .tx-food-item:has(input:checked){background:var(--ink);border-color:var(--ink)}
+:is(#food,.daily-food-editor).tx-checklist-editing .tx-food-item:has(input:checked) button{color:white}
+:is(#food,.daily-food-editor).tx-checklist-editing .tx-food-item:has(input:checked) button:hover{background:#ffffff24}
+:is(#foodl,.daily-food-list) .tx-checklist-tags{margin:6px 0 16px}
+:is(#foodl,.daily-food-list) .tx-checklist-tags:last-child{margin-bottom:0}
+:is(#foodl,.daily-food-list) .tx-food-item{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+:is(#foodl,.daily-food-list) .tx-food-item label{position:relative;min-height:40px;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+:is(#foodl,.daily-food-list).tx-checklist-list .tags input[type=checkbox]{display:block;position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+:is(#foodl,.daily-food-list) .tx-food-item label:has(input:focus-visible){outline:3px solid var(--red);outline-offset:3px}
 .tx-checklist-list .tx-checklist-remove{flex:none;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--red);font:inherit;font-size:12px;min-width:42px;min-height:40px;padding:5px 8px;cursor:pointer}
 .tx-checklist-list .tx-checklist-remove:hover{background:var(--tint);border-color:var(--red)}
 .tx-checklist-list .tx-checklist-remove:focus-visible,#packl.tx-checklist-list input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
@@ -899,6 +902,32 @@ nav a{flex-shrink:0}
   #apps .tx-vjw-card>.tx-button{width:100%;margin-top:18px}
 }
 
+
+/* Travel notebook section icons */
+#play h2:before{border:0;border-radius:0;width:26px;height:26px;background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231D375E%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205q9%203%2018%200M4%209h16M7%207v14M17%207v14M4%2013h16%22%20stroke%3D%22%23C8191E%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%2017c-4-3-3-5-1-4l1%201%201-1c2-1%203%201-1%204z%22%20fill%3D%22%23D6B386%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#journal h2:before{border:0;border-radius:0;width:26px;height:26px;background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231D375E%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%23F4EFE2%22%2F%3E%3Cpath%20d%3D%22M8%203v18%22%2F%3E%3Ccircle%20cx%3D%2213.5%22%20cy%3D%2211%22%20r%3D%223.5%22%20stroke%3D%22%23C8191E%22%2F%3E%3Cpath%20d%3D%22m12%2011%201%201%202-2M11%2017h5%22%20stroke%3D%22%23129A9A%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+nav .row.sub a[href="#play"]::before{content:"";width:17px;height:17px;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231D375E%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%205q9%203%2018%200M4%209h16M7%207v14M17%207v14M4%2013h16%22%20stroke%3D%22%23C8191E%22%20stroke-width%3D%222%22%2F%3E%3Cpath%20d%3D%22M12%2017c-4-3-3-5-1-4l1%201%201-1c2-1%203%201-1%204z%22%20fill%3D%22%23D6B386%22%20stroke%3D%22none%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+nav .row.sub a[href="#journal"]::before{content:"";width:17px;height:17px;flex:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%231D375E%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%2214%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%23F4EFE2%22%2F%3E%3Cpath%20d%3D%22M8%203v18%22%2F%3E%3Ccircle%20cx%3D%2213.5%22%20cy%3D%2211%22%20r%3D%223.5%22%20stroke%3D%22%23C8191E%22%2F%3E%3Cpath%20d%3D%22m12%2011%201%201%202-2M11%2017h5%22%20stroke%3D%22%23129A9A%22%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
+#apps .tx-icoca-guide{overflow:visible;margin-top:22px}
+#apps .tx-icoca-guide::before,#apps .tx-icoca-guide::after{z-index:2}
+#apps .tx-icoca-guide[open]>summary{border-radius:19px 19px 0 0}
+#apps .tx-icoca-guide>summary{position:relative;z-index:0;border-radius:19px;background-clip:padding-box;overflow:hidden}
+#apps .tx-icoca-guide[open]>summary{border-radius:19px 19px 0 0}
+#apps .tx-icoca-guide .tx-icoca-content{border-radius:0 0 19px 19px;background-clip:padding-box;overflow:hidden}
+#nav .tx-nav-top{display:flex;align-items:stretch;background:var(--bg);border-bottom:1px solid var(--line)}
+#nav .tx-nav-top .row.main{flex:1;min-width:0;border-bottom:0}
+#nav .tx-sort-open{flex:none;width:44px;border:0;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+#tx-sort-dialog{box-sizing:border-box;width:min(92vw,420px);max-height:85vh;overflow:auto;border:1px solid var(--gold);border-radius:20px;padding:20px;background:var(--card);color:var(--ink);font:inherit}
+#tx-sort-dialog::backdrop{background:rgba(29,55,94,.45)}
+#tx-sort-dialog h3{margin:0 0 8px}#tx-sort-dialog p{font-size:13px;margin:0 0 12px}
+#tx-sort-dialog .tx-sort-line{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line)}
+#tx-sort-dialog .tx-sort-grip{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;display:grid;place-items:center;width:44px;min-height:44px;color:var(--ink)}
+#tx-sort-dialog .tx-sort-line.dragging{background:var(--tint);opacity:.65;outline:1px dashed var(--gold);border-radius:10px}
+#tx-sort-dialog .tx-sort-name{flex:1;display:flex;align-items:center;gap:8px}
+#tx-sort-dialog button{font:inherit;color:var(--ink);background:var(--tint);border:1px solid var(--gold);border-radius:10px;min-width:44px;min-height:44px;cursor:pointer}
+#tx-sort-dialog button:disabled{opacity:.35;cursor:default}
+#tx-sort-dialog .tx-sort-done{width:100%;margin-top:16px;background:var(--ink);color:white}
+
 </style>
 <script data-travel-module="core">
 try {
@@ -928,7 +957,7 @@ try {
   }
   function normalize(input) {
     const r = plain(input);
-    const out = {version:3, progress:{}, diary:{}, diaryMeta:{}, photos:{}, fortune:{}, tasks:{}, taskDone:{}, shrineDraw:{}, wishes:{}, letters:{}, stampDates:{}, expenses:[], rate:null, snowSeen:!!r.snowSeen, checklists:{food:null, pack:null}};
+    const out = {version:3, progress:{}, diary:{}, diaryMeta:{}, photos:{}, fortune:{}, tasks:{}, taskDone:{}, shrineDraw:{}, wishes:{}, letters:{}, stampDates:{}, expenses:[], rate:null, snowSeen:!!r.snowSeen, checklists:{food:null, pack:null}, foodNintokuAdded:r.foodNintokuAdded===true};
     for (const d of D) {
       out.progress[d.id] = {};
       d.tl.forEach((_, i) => {
@@ -973,6 +1002,10 @@ try {
         ids.add(id);
         out.checklists[kind].push({id, name, category:text(row.category,80).trim() || '其他', done:row.done === true});
       }
+    }
+    if (Array.isArray(out.checklists.food) && !out.foodNintokuAdded) {
+      if (!out.checklists.food.some(row=>row.name.includes('忍鬨'))) out.checklists.food.push({id:'food-nintoku',name:'燒烤店：忍鬨',category:'大阪',done:false});
+      out.foodNintokuAdded=true;
     }
     return out;
   }
@@ -1020,10 +1053,12 @@ try {
     const groups = kind === 'food' ? F.map(([category,items]) => [category,items.split('、')]) : PACK_CATS;
     const saved = readLegacy(kind === 'food' ? 'kx-food' : 'kx-pack');
     let index = 0;
-    return groups.flatMap(([category,items]) => items.map(name => {
+    const rows = groups.flatMap(([category,items]) => items.map(name => {
       const id = index++;
       return {id:'original-'+id, name, category, done:!!saved[id]};
     }));
+    if(kind==='food') rows.push({id:'food-nintoku',name:'燒烤店：忍鬨',category:'大阪',done:false});
+    return rows;
   }
   function stats() {
     const byDay = D.map(d => ({day:d.id, completed:d.tl.filter((_,i) => state.progress[d.id][i] === 'done').length, total:d.tl.length}));
@@ -1043,7 +1078,7 @@ try {
   }
   const K = window.TripKit = {days:D, stamps:stampStops, drawStamp:drawCityStamp, hasStamp, esc, dateJP, dayDate, dayIndex, get state(){return state;}, save, notify, onChange(fn){observers.add(fn);return ()=>observers.delete(fn);}, readLegacy, checklist, stats, download, mountSection, normalize, refresh:emit, keys:{extra:KEY, legacy:LEGACY_KEYS}};
   document.addEventListener('change', event => {
-    if (event.target.matches('#foodl input, #packl input, #todol input')) emit();
+    if (event.target.matches(':is(#foodl,.daily-food-list) input, #packl input, #todol input')) emit();
   });
   window.addEventListener('storage', event => {
     if (event.key === KEY || event.key === 'kx-city-stamps') { state = loadProgress(); emit(); return; }
@@ -1091,11 +1126,20 @@ try {
     return id;
   }
 
-  function mount(kind, categories, title) {
-    const section = document.getElementById(kind);
-    const container = document.getElementById(kind === 'food' ? 'foodl' : 'packl');
-    const heading = section?.querySelector('h2');
-    if (!heading || !container || document.getElementById('tx-' + kind + '-editor')) return;
+  function foodDay(row){
+    if (/^d[1-5]$/.test(row.category)) return row.category;
+    if(row.category==='京都') return 'd4';
+    if(row.category==='奈良') return 'd3';
+    if(/年越/.test(row.name)) return 'd1';
+    if(/黑門|海鮮丼|壽司/.test(row.name)) return 'd5';
+    if(/燒肉|忍鬨/.test(row.name)) return 'd3';
+    return 'd2';
+  }
+  function mount(kind, categories, title, day) {
+    const section = document.getElementById(day ? 'food-'+day : kind);
+    const container = document.getElementById(day ? 'foodl-'+day : kind === 'food' ? 'foodl' : 'packl');
+    const heading = section?.querySelector(day ? 'h4' : 'h2');
+    if (!heading || !container || document.getElementById('tx-' + kind + (day ? '-'+day : '') + '-editor')) return;
 
     const isFood = kind === 'food';
     const itemType = isFood ? '美食' : '行李項目';
@@ -1106,7 +1150,7 @@ try {
     let structure = null;
     let controls = new Map();
     let removed = null;
-    const editorId = 'tx-' + kind + '-editor';
+    const editorId = 'tx-' + kind + (day ? '-'+day : '') + '-editor';
     const headingRow = create('div', 'tx tx-checklist-heading');
     const editButton = create('button', 'tx-checklist-edit', '編輯');
     editButton.type = 'button';
@@ -1115,7 +1159,7 @@ try {
     editButton.setAttribute('aria-controls', editorId + ' ' + container.id);
     heading.before(headingRow);
     headingRow.append(heading, editButton);
-    if (!heading.id) heading.id = 'tx-' + kind + '-heading';
+    if (!heading.id) heading.id = editorId + '-heading';
     container.setAttribute('aria-labelledby', heading.id);
     if (kind === 'food') container.setAttribute('role', 'group');
     container.classList.add('tx-checklist-list');
@@ -1125,7 +1169,7 @@ try {
     form.id = editorId;
     form.hidden = true;
     const name = create('input');
-    name.id = 'tx-' + kind + '-name';
+    name.id = editorId + '-name';
     name.name = 'name';
     name.type = 'text';
     name.required = true;
@@ -1154,6 +1198,7 @@ try {
     function persist(change) {
       return K.save(draft => {
         if (!draft.checklists) draft.checklists = {food: null, pack: null};
+        if(kind==='food') draft.foodNintokuAdded=true;
         draft.checklists[kind] = K.checklist(kind).map(row => ({...row}));
         change(draft.checklists[kind]);
       });
@@ -1213,7 +1258,7 @@ try {
     }
 
     function render() {
-      const rows = K.checklist(kind);
+      const rows = K.checklist(kind).filter(row => !day || foodDay(row)===day);
       const nextSignature = JSON.stringify(rows.map(row => [row.id, row.name, row.category, !!row.done]));
       if (signature === nextSignature) return;
       const nextStructure = JSON.stringify(rows.map(row => [row.id, row.name, row.category]));
@@ -1236,14 +1281,14 @@ try {
         controls = new Map();
         groupButtons.clear();
         const fragment = document.createDocumentFragment();
-        const order = [...new Set([...categories, ...rows.map(row => row.category || '其他')])];
+        const order = [...new Set([...categories, ...rows.map(row => day || row.category || '其他')])];
         order.forEach(group => {
-          const members = rows.filter(row => (row.category || '其他') === group);
+          const members = rows.filter(row => (day || row.category || '其他') === group);
           if (!members.length && !editing) return;
           if (isFood) {
             const groupHeading = create('div', 'tx-food-group');
             const add = makeAddButton(group);
-            groupHeading.append(create('b', 'serif', group));
+            if(!day) groupHeading.append(create('b', 'serif', group));
             fragment.append(groupHeading);
             const tags = create('div', 'tags tx-checklist-tags');
             members.forEach(row => {
@@ -1406,7 +1451,7 @@ try {
     render();
   }
 
-  mount('food', ['大阪', '奈良', '京都', '其他'], '美食清單');
+  D.forEach(d=>mount('food', [d.id], '想吃清單', d.id));
   mount('pack', [...new Set([...PACK_CATS.map(([category]) => category), '其他'])], '行李清單');
 })(window.TripKit);
 
@@ -1820,10 +1865,10 @@ try {
   function addDiary(host, day) {
     const disclosure = make('details', 'tx-day-disclosure');
     const diaryId = 'tx-diary-' + day.id;
-    disclosure.innerHTML = '<summary><span>今日旅行日記</span></summary><div class="tx-day-content"><form class="tx-diary-form"><label for="' + diaryId + '">今日心情與心得<textarea id="' + diaryId + '" name="diary" maxlength="10000" rows="4" placeholder="把今天想留下的事情寫在這裡。"></textarea></label><label for="tx-favorite-' + day.id + '">最喜歡的景點或美食<input id="tx-favorite-' + day.id + '" name="favorite" maxlength="200" placeholder="今天最喜歡的一站"></label><label for="tx-memory-' + day.id + '">最難忘的一刻<textarea id="tx-memory-' + day.id + '" name="memory" maxlength="2000" rows="2" placeholder="一個畫面、一句話，或一件小事。"></textarea></label><div class="tx-diary-actions"><button type="submit" class="tx-button">儲存日記</button><output class="tx-diary-status" role="status"></output></div></form><div class="tx-photo-upload"><label for="tx-photos-' + day.id + '">收藏今日照片<input id="tx-photos-' + day.id + '" type="file" accept="image/*" multiple></label><p class="tx-muted">照片會縮小後儲存在此裝置，點照片可放大。兩支手機不會自動同步，可在集章護照下載完整旅行回顧。</p><output class="tx-photo-status" role="status"></output></div><div class="tx-photo-grid"></div></div>';
+    disclosure.innerHTML = '<summary><span>今日備忘錄</span></summary><div class="tx-day-content"><form class="tx-diary-form"><label for="' + diaryId + '">備忘事項<textarea id="' + diaryId + '" name="diary" maxlength="10000" rows="4" placeholder="把今天想留下的事情寫在這裡。"></textarea></label><div class="tx-diary-actions"><button type="submit" class="tx-button">儲存備忘錄</button><output class="tx-diary-status" role="status"></output></div></form><div class="tx-photo-upload"><label for="tx-photos-' + day.id + '">收藏今日照片<input id="tx-photos-' + day.id + '" type="file" accept="image/*" multiple></label><p class="tx-muted">照片會縮小後儲存在此裝置，點照片可放大。兩支手機不會自動同步，可在集章護照下載完整旅行回顧。</p><output class="tx-photo-status" role="status"></output></div><div class="tx-photo-grid"></div></div>';
     host.append(disclosure);
     const form = disclosure.querySelector('form');
-    const fields = { diary: form.elements.namedItem('diary'), favorite: form.elements.namedItem('favorite'), memory: form.elements.namedItem('memory') };
+    const fields = { diary: form.elements.namedItem('diary') };
     const status = disclosure.querySelector('.tx-diary-status');
     const photoInput = disclosure.querySelector('input[type="file"]');
     const photoStatus = disclosure.querySelector('.tx-photo-status');
@@ -1832,18 +1877,14 @@ try {
     let previousPhotos = null;
     function fillFields() {
       if (dirty || form.contains(document.activeElement)) return;
-      const meta = K.state.diaryMeta && K.state.diaryMeta[day.id] || {};
       fields.diary.value = K.state.diary && K.state.diary[day.id] || '';
-      fields.favorite.value = meta.favorite || '';
-      fields.memory.value = meta.memory || '';
     }
     form.addEventListener('input', () => { dirty = true; markDiaryDirty(form, true); status.textContent = '尚未儲存'; });
     form.addEventListener('submit', event => {
       event.preventDefault();
-      const value = { diary: fields.diary.value, favorite: fields.favorite.value, memory: fields.memory.value };
+      const value = { diary: fields.diary.value };
       if (K.save(draft => {
         draft.diary = draft.diary || {}; draft.diary[day.id] = value.diary;
-        draft.diaryMeta = draft.diaryMeta || {}; draft.diaryMeta[day.id] = { favorite: value.favorite, memory: value.memory };
       })) { dirty = false; markDiaryDirty(form, false); status.textContent = '已儲存於此裝置'; }
       else status.textContent = '尚未儲存成功，文字仍保留在欄位內。';
     });
@@ -1911,6 +1952,7 @@ try {
     tools.dataset.txDailyReady = '';
     tools.innerHTML = '<h3>旅途小工具</h3><p class="tx-muted">查看天氣，把今天寫進旅行日記。</p>';
     section.append(tools);
+    if(day.id==='d4') section.append(document.getElementById('snow'));
     addWeather(tools, day, index);
     const refreshDiary = addDiary(tools, day);
     dayViews.push(() => { refreshChecks(); refreshDiary(); });
@@ -2080,8 +2122,8 @@ try {
   const playBody = document.createElement('div');
   playBody.innerHTML = `
     <div class="tx-two-cards">
-      <div class="card tx-card tx-fortune-card">${torii}<p class="tx-eyebrow">小嚕神社・御神籤</p><div id="tx-fortune-result" aria-live="polite"></div><button type="button" id="tx-draw-fortune" class="tx-button tx-primary">抽御神籤</button><p class="tx-muted tx-small">不限次數，想抽就抽。給旅行添一點小樂趣。</p></div>
-      <div class="card tx-card tx-task-card"><div class="tx-capsule" aria-hidden="true"><span>✦</span></div><p class="tx-eyebrow">旅行扭蛋機</p><h3>今天一起做一件小事</h3><div id="tx-task-result" aria-live="polite"></div><button type="button" id="tx-draw-task" class="tx-button tx-primary">轉動扭蛋</button><label id="tx-task-check-label" class="tx-check" hidden><input id="tx-task-complete" type="checkbox"><span>我們完成這個小任務了</span></label><p class="tx-muted tx-small">不限次數，隨時抽取新的小任務。</p></div>
+      <div class="card tx-card tx-fortune-card">${torii}<p class="tx-eyebrow">小嚕神社・御神籤</p><div id="tx-fortune-result" aria-live="polite"></div><button type="button" id="tx-draw-fortune" class="tx-button tx-primary">抽御神籤</button></div>
+      <div class="card tx-card tx-task-card"><div class="tx-capsule" aria-hidden="true"><span>✦</span></div><p class="tx-eyebrow">大嚕旅行・扭蛋機</p><h3>今天一起做一件小事</h3><div id="tx-task-result" aria-live="polite"></div><button type="button" id="tx-draw-task" class="tx-button tx-primary">轉動扭蛋</button><label id="tx-task-check-label" class="tx-check" hidden><input id="tx-task-complete" type="checkbox"><span>我們完成這個小任務了</span></label></div>
     </div>
     `;
   play.append(playBody);
@@ -2094,7 +2136,7 @@ try {
   const passportEntries = K.stamps.map(([id, title, motif], index) => {
     const card = document.createElement('div');
     card.className = 'tx-stamp-card';
-    card.innerHTML = `<button type="button" class="tx-passport-seal" data-stamp-day="${esc(id)}"><span class="tx-stamp-art">${K.drawStamp(motif)}</span><span class="tx-stamp-title">${esc(title)}</span><span class="tx-stamp-status"></span></button><span class="tx-stamp-date"></span><a class="tx-stamp-day" href="#${esc(id)}">Day ${index + 1} · ${esc(K.dayDate(index).slice(5).replace('-', '/'))} 行程</a>`;
+    card.innerHTML = `<button type="button" class="tx-passport-seal" data-stamp-day="${esc(id)}"><span class="tx-stamp-art">${K.drawStamp(motif)}</span><span class="tx-stamp-title">${esc(title)}</span><span class="tx-stamp-status"></span></button><span class="tx-stamp-date"></span>`;
     $('tx-passport-grid').append(card);
     return {id, title, card, button:card.querySelector('button'), status:card.querySelector('.tx-stamp-status'), date:card.querySelector('.tx-stamp-date')};
   });
@@ -2294,7 +2336,7 @@ try {
     <details class="card tx-icoca-guide">
       <summary>
         <span class="tx-app-mark" aria-hidden="true">${ic(walletIcon)}</span>
-        <span class="tx-icoca-summary"><span class="tx-app-category">給第一次使用的朋友</span><strong>ICOCA × Apple 錢包設定教學</strong><span class="tx-icoca-summary-note">點開查看新增、加值與搭車步驟</span></span>
+        <span class="tx-icoca-summary"><span class="tx-app-category">給第一次使用的嚕兒</span><strong>ICOCA × Apple 錢包設定教學</strong><span class="tx-icoca-summary-note">點開查看新增、加值與搭車步驟</span></span>
       </summary>
       <div class="tx-icoca-content">
         <p>直接用 iPhone 內建的「錢包」即可新增 ICOCA，不需要另外下載 ICOCA App。</p>
@@ -2359,7 +2401,10 @@ try {
   function saveOrder(){try{localStorage.setItem(orderKey,JSON.stringify(T.map(tabId)));}catch(_){}}
   const baseGo=go;
   function decorate(){
-    nav.querySelectorAll('.row.main a').forEach(a=>{a.title='長按拖曳排序；Alt + 左右鍵亦可排序';});
+    const mainRow=nav.querySelector('.row.main');
+    
+    const sort=document.createElement('button');sort.type='button';sort.className='tx-sort-open';sort.title='調整分頁順序';sort.setAttribute('aria-label','調整分頁順序');sort.innerHTML=ic('<path d="M8 4v16m-3-3 3 3 3-3M16 20V4m-3 3 3-3 3 3"/>');mainRow.append(sort);
+    sort.addEventListener('click',()=>{renderSort();sortDialog.showModal();});
     nav.setAttribute('aria-label','旅行導覽');
     nav.querySelectorAll('.row').forEach(row=>{
       row.setAttribute('aria-label',row.classList.contains('main')?'主分頁':'子分頁');
@@ -2379,69 +2424,45 @@ try {
     const next=Math.max(0,Math.min(row.scrollWidth-row.clientWidth,row.scrollLeft+delta));
     if(Math.abs(next-row.scrollLeft)>.5){event.preventDefault();row.scrollLeft=next;}
   },{passive:false});
-  let drag=null,suppressClick=false;
-  function reorderAt(x){
-    if(!drag||!drag.sorting)return;
-    const row=drag.row, item=drag.item;
-    const peers=[...row.querySelectorAll('a')].filter(a=>a!==item);
-    const before=peers.find(a=>{const r=a.getBoundingClientRect();return x<r.left+r.width/2;});
-    if(before)row.insertBefore(item,before);else row.append(item);
+  const sortDialog=document.createElement('dialog');sortDialog.id='tx-sort-dialog';sortDialog.setAttribute('aria-labelledby','tx-sort-title');document.body.append(sortDialog);
+  function renderSort(){
+    sortDialog.innerHTML='<h3 id="tx-sort-title">調整分頁順序</h3><p>拖曳左側把手調整順序，順序會自動儲存。</p>'+T.map((t,i)=>`<div class="tx-sort-line" data-tab="${K.esc(tabId(t))}"><span class="tx-sort-grip" aria-hidden="true">${ic('<circle cx="9" cy="5" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="19" r="1"/>')}</span><span class="tx-sort-name">${t[1]} ${K.esc(t[0])}</span></div>`).join('')+'<button type="button" class="tx-sort-done">完成</button>';
   }
-  function edgeScroll(){
-    if(!drag||!drag.sorting)return;
-    const r=drag.row.getBoundingClientRect(),x=drag.x;
-    const speed=x<r.left+36?-7:x>r.right-36?7:0;
-    if(speed){drag.row.scrollLeft+=speed;reorderAt(x);}
-    drag.raf=requestAnimationFrame(edgeScroll);
-  }
-  nav.addEventListener('pointerdown',event=>{
-    const row=event.target.closest('.row'),item=event.target.closest('a');
-    if(!row||!item||!event.isPrimary||event.button!==0)return;
-    drag={row,item,id:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,scroll:row.scrollLeft,moved:false,sorting:false,mouse:event.pointerType==='mouse'};
-    if(row.classList.contains('main'))drag.timer=setTimeout(()=>{
-      if(!drag||drag.moved)return;
-      drag.sorting=true;drag.row.classList.add('tx-tab-sorting');drag.item.classList.add('tx-tab-picked');
-      try{drag.row.setPointerCapture(drag.id);}catch(_){}
-      if(navigator.vibrate)navigator.vibrate(20);
-      edgeScroll();
-    },350);
+  let drag=null;
+  sortDialog.addEventListener('pointerdown',event=>{
+    const grip=event.target.closest('.tx-sort-grip');if(!grip||drag||event.button!==0)return;
+    event.preventDefault();const row=grip.closest('.tx-sort-line');
+    drag={grip,row,pointer:event.pointerId};sortDialog.setPointerCapture(event.pointerId);row.classList.add('dragging');
   });
-  document.addEventListener('pointermove',event=>{
-    if(!drag||event.pointerId!==drag.id)return;
-    drag.x=event.clientX;
-    if(drag.sorting){event.preventDefault();reorderAt(event.clientX);return;}
-    const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;
-    if(Math.hypot(dx,dy)>8){clearTimeout(drag.timer);drag.moved=true;}
-    if(drag.moved&&drag.mouse&&Math.abs(dx)>Math.abs(dy)&&drag.row.scrollWidth>drag.row.clientWidth){
-      drag.row.classList.add('tx-nav-drag');try{drag.row.setPointerCapture(drag.id);}catch(_){}event.preventDefault();drag.row.scrollLeft=drag.scroll-dx;
-    }
+  sortDialog.addEventListener('pointermove',event=>{
+    if(!drag||event.pointerId!==drag.pointer)return;
+    event.preventDefault();const {row}=drag;
+    const others=[...sortDialog.querySelectorAll('.tx-sort-line')].filter(el=>el!==row);
+    const target=others.find(el=>{const r=el.getBoundingClientRect();return event.clientY<r.top+r.height/2;});
+    const before=target||sortDialog.querySelector('.tx-sort-done');
+    if(row.nextElementSibling!==before)sortDialog.insertBefore(row,before);
+    const r=sortDialog.getBoundingClientRect();if(event.clientY<r.top+36)sortDialog.scrollTop-=12;else if(event.clientY>r.bottom-36)sortDialog.scrollTop+=12;
   },{passive:false});
   function finishDrag(event){
-    if(!drag||event.pointerId!==drag.id)return;
-    const d=drag;drag=null;clearTimeout(d.timer);cancelAnimationFrame(d.raf);
-    if(d.sorting){
-      const order=[...d.row.querySelectorAll('a')].map(a=>a.hash.slice(1));
-      if(event.type!=='pointercancel'){
-        const current=T.find(t=>t[2].some(s=>s[1]===(location.hash.slice(1)||'ov')));
-        T.sort((a,b)=>order.indexOf(tabId(a))-order.indexOf(tabId(b)));saveOrder();prevT=T.indexOf(current);
-      }else{for(const t of T){const a=[...d.row.querySelectorAll('a')].find(a=>a.hash.slice(1)===tabId(t));if(a)d.row.append(a);}}
-      d.item.classList.remove('tx-tab-picked');d.row.classList.remove('tx-tab-sorting');
+    if(!drag||event.pointerId!==drag.pointer)return;
+    const {row,grip,pointer}=drag;drag=null;row.classList.remove('dragging');
+    if(sortDialog.hasPointerCapture(pointer))sortDialog.releasePointerCapture(pointer);
+    if(event.type==='pointerup'){
+      const ids=[...sortDialog.querySelectorAll('.tx-sort-line')].map(el=>el.dataset.tab);
+      const id=(nav.querySelector('.row.sub a.on')||nav.querySelector('.row.main a.on'))?.hash.slice(1)||'ov';
+      T.sort((a,b)=>ids.indexOf(tabId(a))-ids.indexOf(tabId(b)));saveOrder();prevT=T.findIndex(t=>t[2].some(s=>s[1]===id));go(id,false);
     }
-    if(d.sorting||d.moved){suppressClick=true;setTimeout(()=>{suppressClick=false;},400);}
-    d.row.classList.remove('tx-nav-drag');if(d.row.hasPointerCapture(d.id))d.row.releasePointerCapture(d.id);
+    renderSort();
   }
-  nav.addEventListener('touchmove',event=>{if(drag&&drag.sorting&&event.cancelable)event.preventDefault();},{passive:false});
-  document.addEventListener('pointerup',finishDrag);
-  document.addEventListener('pointercancel',finishDrag);
-  nav.addEventListener('contextmenu',event=>{if(event.target.closest('.row.main a'))event.preventDefault();});
-  nav.addEventListener('dragstart',event=>{if(event.target.closest('.row a'))event.preventDefault();});
-  nav.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopImmediatePropagation();}},{capture:true});
-  nav.addEventListener('keydown',event=>{
-    const a=event.target.closest('.row.main a');if(!a||!event.altKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
-    const i=T.findIndex(t=>tabId(t)===a.hash.slice(1)),j=i+(event.key==='ArrowLeft'?-1:1);
-    if(i<0||j<0||j>=T.length)return;event.preventDefault();event.stopImmediatePropagation();
-    [T[i],T[j]]=[T[j],T[i]];saveOrder();const row=a.parentElement;if(j<i)row.insertBefore(a,row.children[j]);else row.insertBefore(a,row.children[j].nextSibling);prevT=T.findIndex(t=>t[2].some(s=>s[1]===(location.hash.slice(1)||'ov')));a.focus();
+  sortDialog.addEventListener('pointerup',finishDrag);
+  sortDialog.addEventListener('pointercancel',finishDrag);
+  sortDialog.addEventListener('lostpointercapture',finishDrag);
+  sortDialog.addEventListener('click',event=>{
+    const button=event.target.closest('button');if(!button)return;
+    if(button.classList.contains('tx-sort-done')){sortDialog.close();return;}
+
   });
+  sortDialog.addEventListener('close',()=>nav.querySelector('.tx-sort-open')?.focus({preventScroll:true}));
   nav.addEventListener('keydown',event=>{
     const a=event.target.closest('.row a');if(!a||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
     const links=Array.from(a.parentElement.querySelectorAll('a'));const current=links.indexOf(a);
