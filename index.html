@@ -564,6 +564,21 @@ function go(id,sc){
   if(sc)document.querySelector('main').scrollIntoView();
 }
 window.addEventListener('hashchange',()=>go(location.hash.slice(1)||'ov',true));
+// Peer tabs replace the current history entry, rather than adding a new one.
+document.getElementById('nav').addEventListener('click', event => {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  const id = link.hash.slice(1);
+  if (!T.some(tab => tab[2].some(item => item[1] === id))) return;
+  event.preventDefault();
+  const oldURL = location.href;
+  if (location.hash !== link.hash) {
+    history.replaceState(history.state, '', link.hash);
+    window.dispatchEvent(new HashChangeEvent('hashchange', {oldURL, newURL: location.href}));
+  } else {
+    go(id, true);
+  }
+});
 go(location.hash.slice(1)||'ov',false);
 
 
