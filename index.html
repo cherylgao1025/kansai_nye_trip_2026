@@ -246,6 +246,12 @@ h2:before{width:26px;height:26px;background-image:none}
 #pack h2:before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%231D375E%27%20stroke-width=%271.6%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Crect%20x=%273.5%27%20y=%278%27%20width=%2717%27%20height=%2712%27%20rx=%272.5%27%20fill=%27%23129A9A%27/%3E%3Cpath%20d=%27M9%208V5.5A1.5%201.5%200%200%201%2010.5%204h3A1.5%201.5%200%200%201%2015%205.5V8%27/%3E%3Cpath%20d=%27M3.5%2013h17%27%20stroke=%27%23F4EFE2%27/%3E%3Crect%20x=%2710.5%27%20y=%2711.5%27%20width=%273%27%20height=%273%27%20rx=%27.8%27%20fill=%27%23D6B386%27/%3E%3C/svg%3E")}
 #todo h2:before{background-image:url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20viewBox=%270%200%2024%2024%27%20fill=%27none%27%20stroke=%27%231D375E%27%20stroke-width=%271.6%27%20stroke-linecap=%27round%27%20stroke-linejoin=%27round%27%3E%3Crect%20x=%275%27%20y=%274.5%27%20width=%2714%27%20height=%2717%27%20rx=%272.5%27%20fill=%27%23F4EFE2%27/%3E%3Cpath%20d=%27M9%202.5h6v4H9z%27%20fill=%27%23D6B386%27/%3E%3Cpath%20d=%27M8.5%2013l2.2%202.2%204.8-4.7%27%20stroke=%27%23129A9A%27%20stroke-width=%272%27/%3E%3Cpath%20d=%27M8.5%2018h7%27/%3E%3C/svg%3E")}
 </style>
+<style>
+#nav .row.main a{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#nav .tx-tab-sorting{cursor:grabbing;scroll-behavior:auto!important}
+#nav .tx-tab-sorting a{transition:transform .15s,opacity .15s}
+#nav .tx-tab-picked{opacity:.76;transform:scale(1.04)!important;outline:2px dashed #129A9A;outline-offset:-2px;cursor:grabbing!important}
+</style>
 </head>
 <body>
 <nav id="nav"></nav>
@@ -2340,15 +2346,20 @@ try {
   const notes=T.find(tab=>tab[2].some(([,id])=>id==='notice'));
   if(notes)notes[2].sort((a,b)=>['culture','notice','cost'].indexOf(a[1])-['culture','notice','cost'].indexOf(b[1]));
   if(document.getElementById('journal')){
-    const journal=['旅行手帳',ic('<path d="M5 4h14v16H5zM8 4v16M11 8h5M11 12h5"/>'),[['兩人神社','play'], ['集章護照','journal']].filter(([,id])=>document.getElementById(id))];
+    const journal=['旅行手帳',ic('<path d="M5 4h14v16H5zM8 4v16M11 8h5M11 12h5"/>'),[['兩人神社','play'],['集章護照','journal']].filter(([,id])=>document.getElementById(id))];
     T.splice(notes?T.indexOf(notes):T.length,0,journal);
   }
   if(document.getElementById('apps')){
     const apps=['常用app',ic('<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M11 19h2"/>'),[['','apps']]];
     T.splice(notes?T.indexOf(notes):T.length,0,apps);
   }
+  const orderKey='kx-main-tab-order-v1';
+  const tabId=t=>t[2][0][1];
+  try {const saved=JSON.parse(localStorage.getItem(orderKey)||'[]');if(Array.isArray(saved)){const ranks=new Map(saved.map((id,i)=>[id,i]));T.sort((a,b)=>(ranks.get(tabId(a))??999)-(ranks.get(tabId(b))??999));}}catch(_){}
+  function saveOrder(){try{localStorage.setItem(orderKey,JSON.stringify(T.map(tabId)));}catch(_){}}
   const baseGo=go;
   function decorate(){
+    nav.querySelectorAll('.row.main a').forEach(a=>{a.title='長按拖曳排序；Alt + 左右鍵亦可排序';});
     nav.setAttribute('aria-label','旅行導覽');
     nav.querySelectorAll('.row').forEach(row=>{
       row.setAttribute('aria-label',row.classList.contains('main')?'主分頁':'子分頁');
@@ -2369,25 +2380,68 @@ try {
     if(Math.abs(next-row.scrollLeft)>.5){event.preventDefault();row.scrollLeft=next;}
   },{passive:false});
   let drag=null,suppressClick=false;
+  function reorderAt(x){
+    if(!drag||!drag.sorting)return;
+    const row=drag.row, item=drag.item;
+    const peers=[...row.querySelectorAll('a')].filter(a=>a!==item);
+    const before=peers.find(a=>{const r=a.getBoundingClientRect();return x<r.left+r.width/2;});
+    if(before)row.insertBefore(item,before);else row.append(item);
+  }
+  function edgeScroll(){
+    if(!drag||!drag.sorting)return;
+    const r=drag.row.getBoundingClientRect(),x=drag.x;
+    const speed=x<r.left+36?-7:x>r.right-36?7:0;
+    if(speed){drag.row.scrollLeft+=speed;reorderAt(x);}
+    drag.raf=requestAnimationFrame(edgeScroll);
+  }
   nav.addEventListener('pointerdown',event=>{
-    const row=event.target.closest('.row');
-    if(event.pointerType!=='mouse'||event.button!==0||!row||row.scrollWidth<=row.clientWidth)return;
-    drag={row,id:event.pointerId,startX:event.clientX,scroll:row.scrollLeft,moved:false};
+    const row=event.target.closest('.row'),item=event.target.closest('a');
+    if(!row||!item||!event.isPrimary||event.button!==0)return;
+    drag={row,item,id:event.pointerId,startX:event.clientX,startY:event.clientY,x:event.clientX,scroll:row.scrollLeft,moved:false,sorting:false,mouse:event.pointerType==='mouse'};
+    if(row.classList.contains('main'))drag.timer=setTimeout(()=>{
+      if(!drag||drag.moved)return;
+      drag.sorting=true;drag.row.classList.add('tx-tab-sorting');drag.item.classList.add('tx-tab-picked');
+      try{drag.row.setPointerCapture(drag.id);}catch(_){}
+      if(navigator.vibrate)navigator.vibrate(20);
+      edgeScroll();
+    },350);
   });
   document.addEventListener('pointermove',event=>{
     if(!drag||event.pointerId!==drag.id)return;
-    const distance=event.clientX-drag.startX;
-    if(!drag.moved&&Math.abs(distance)>6){drag.moved=true;drag.row.classList.add('tx-nav-drag');drag.row.setPointerCapture(event.pointerId);}
-    if(drag.moved){event.preventDefault();drag.row.scrollLeft=drag.scroll-distance;}
+    drag.x=event.clientX;
+    if(drag.sorting){event.preventDefault();reorderAt(event.clientX);return;}
+    const dx=event.clientX-drag.startX,dy=event.clientY-drag.startY;
+    if(Math.hypot(dx,dy)>8){clearTimeout(drag.timer);drag.moved=true;}
+    if(drag.moved&&drag.mouse&&Math.abs(dx)>Math.abs(dy)&&drag.row.scrollWidth>drag.row.clientWidth){
+      drag.row.classList.add('tx-nav-drag');try{drag.row.setPointerCapture(drag.id);}catch(_){}event.preventDefault();drag.row.scrollLeft=drag.scroll-dx;
+    }
   },{passive:false});
   function finishDrag(event){
     if(!drag||event.pointerId!==drag.id)return;
-    if(drag.moved){suppressClick=true;setTimeout(()=>{suppressClick=false;},0);}
-    drag.row.classList.remove('tx-nav-drag');if(drag.row.hasPointerCapture(event.pointerId))drag.row.releasePointerCapture(event.pointerId);drag=null;
+    const d=drag;drag=null;clearTimeout(d.timer);cancelAnimationFrame(d.raf);
+    if(d.sorting){
+      const order=[...d.row.querySelectorAll('a')].map(a=>a.hash.slice(1));
+      if(event.type!=='pointercancel'){
+        const current=T.find(t=>t[2].some(s=>s[1]===(location.hash.slice(1)||'ov')));
+        T.sort((a,b)=>order.indexOf(tabId(a))-order.indexOf(tabId(b)));saveOrder();prevT=T.indexOf(current);
+      }else{for(const t of T){const a=[...d.row.querySelectorAll('a')].find(a=>a.hash.slice(1)===tabId(t));if(a)d.row.append(a);}}
+      d.item.classList.remove('tx-tab-picked');d.row.classList.remove('tx-tab-sorting');
+    }
+    if(d.sorting||d.moved){suppressClick=true;setTimeout(()=>{suppressClick=false;},400);}
+    d.row.classList.remove('tx-nav-drag');if(d.row.hasPointerCapture(d.id))d.row.releasePointerCapture(d.id);
   }
+  nav.addEventListener('touchmove',event=>{if(drag&&drag.sorting&&event.cancelable)event.preventDefault();},{passive:false});
   document.addEventListener('pointerup',finishDrag);
   document.addEventListener('pointercancel',finishDrag);
+  nav.addEventListener('contextmenu',event=>{if(event.target.closest('.row.main a'))event.preventDefault();});
+  nav.addEventListener('dragstart',event=>{if(event.target.closest('.row a'))event.preventDefault();});
   nav.addEventListener('click',event=>{if(suppressClick){event.preventDefault();event.stopImmediatePropagation();}},{capture:true});
+  nav.addEventListener('keydown',event=>{
+    const a=event.target.closest('.row.main a');if(!a||!event.altKey||!['ArrowLeft','ArrowRight'].includes(event.key))return;
+    const i=T.findIndex(t=>tabId(t)===a.hash.slice(1)),j=i+(event.key==='ArrowLeft'?-1:1);
+    if(i<0||j<0||j>=T.length)return;event.preventDefault();event.stopImmediatePropagation();
+    [T[i],T[j]]=[T[j],T[i]];saveOrder();const row=a.parentElement;if(j<i)row.insertBefore(a,row.children[j]);else row.insertBefore(a,row.children[j].nextSibling);prevT=T.findIndex(t=>t[2].some(s=>s[1]===(location.hash.slice(1)||'ov')));a.focus();
+  });
   nav.addEventListener('keydown',event=>{
     const a=event.target.closest('.row a');if(!a||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
     const links=Array.from(a.parentElement.querySelectorAll('a'));const current=links.indexOf(a);
