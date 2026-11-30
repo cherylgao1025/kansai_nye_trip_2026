@@ -922,7 +922,7 @@ try {
   }
   function normalize(input) {
     const r = plain(input);
-    const out = {version:3, progress:{}, diary:{}, diaryMeta:{}, photos:{}, fortune:{}, tasks:{}, taskDone:{}, wishes:{}, letters:{}, stampDates:{}, expenses:[], rate:null, snowSeen:!!r.snowSeen, checklists:{food:null, pack:null}};
+    const out = {version:3, progress:{}, diary:{}, diaryMeta:{}, photos:{}, fortune:{}, tasks:{}, taskDone:{}, shrineDraw:{}, wishes:{}, letters:{}, stampDates:{}, expenses:[], rate:null, snowSeen:!!r.snowSeen, checklists:{food:null, pack:null}};
     for (const d of D) {
       out.progress[d.id] = {};
       d.tl.forEach((_, i) => {
@@ -941,6 +941,9 @@ try {
       if (validDate(date) && Number.isInteger(value) && value >= 0 && value < 1000) out[k][date] = value;
     }
     for (const [date, value] of Object.entries(plain(r.taskDone))) if (validDate(date) && typeof value === 'boolean') out.taskDone[date] = value;
+    const shrine = plain(r.shrineDraw);
+    for (const k of ['fortune','task']) if (Number.isInteger(shrine[k]) && shrine[k] >= 0 && shrine[k] < 1000) out.shrineDraw[k] = shrine[k];
+    out.shrineDraw.done = shrine.done === true;
     for (const name of ['大嚕','小嚕']) out.wishes[name] = text(plain(r.wishes)[name]);
     for (const date of ['2027-01-01','2027-01-04']) if (typeof plain(r.letters)[date] === 'string') out.letters[date] = text(r.letters[date]);
     const expenseIds = new Set();
@@ -1932,13 +1935,132 @@ try {
   const hasIndex = (value, list) => Number.isInteger(value) && value >= 0 && value < list.length;
   const safePhotos = id => (K.state.photos?.[id] || []).filter(value => typeof value === 'string' && /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(value));
   const fortunes = [
-    { rank: '大吉', message: '今年也要一起去好多好多地方玩。', love: '把喜歡說出口，平凡的一天也會閃閃發光。', money: '留一點預算給真正喜歡的小禮物。', travel: '今天的驚喜，藏在一起慢慢走的路上。' },
-    { rank: '中吉', message: '今日適合牽著手慢慢散步。', love: '記得問問對方：今天最喜歡哪一刻？', money: '一起挑選，比匆忙買下更有趣。', travel: '留一段空白時間，讓旅程自然發生。' },
-    { rank: '大吉', message: '一起努力賺錢，解鎖下一趟旅行！', love: '把下一次想去的地方，寫進兩人的願望裡。', money: '記下一筆花費，也記下它帶來的快樂。', travel: '搭車的空檔，也能是交換心事的小時光。' },
-    { rank: '吉', message: '不必趕路，喜歡的人就在身旁。', love: '一句謝謝，會讓陪伴更加溫柔。', money: '今天的好回憶，不一定需要花錢。', travel: '如果累了，就一起找間小店坐下來。' },
-    { rank: '大吉', message: '今日宜抱抱、吃美食，還有說我愛你。', love: '主動靠近一點，分享今天的小開心。', money: '一起分享一份甜點，甜度剛剛好。', travel: '用一張合照，收藏此刻的笑容。' }
-  ];
-  const tasks = ['一起拍一張合照', '替對方挑選一份小禮物', '分享一份甜點', '拍下今天最喜歡的風景', '對彼此說一句新年祝福'];
+  {
+    "rank": "大吉",
+    "message": "今年宜發財、宜戀愛、宜出國，忌上班。",
+    "love": "今日適合黏在一起。",
+    "money": "有望發大財，但不是今天。",
+    "travel": "建議提前規劃下一趟旅行，不必提前規劃上班。"
+  },
+  {
+    "rank": "大吉",
+    "message": "今日所吃之物皆為零卡路里。",
+    "love": "一起變胖也是一種浪漫。",
+    "money": "餐飲支出屬於幸福投資。",
+    "travel": "遇到排隊美食，宜耐心等候。"
+  },
+  {
+    "rank": "大吉",
+    "message": "新的一年，願薪水跟體重一樣容易增加。",
+    "love": "感情持續升溫。",
+    "money": "宜加薪，不宜加班。",
+    "travel": "下一趟旅行正在向你招手。"
+  },
+  {
+    "rank": "大吉",
+    "message": "神明表示：這對情侶可以繼續放閃。",
+    "love": "今日甜度超標。",
+    "money": "請勿因戀愛腦而失去數學能力。",
+    "travel": "合照越多，回憶越多。"
+  },
+  {
+    "rank": "大吉",
+    "message": "只要旅伴選得好，迷路也像在約會。",
+    "love": "牽好對方，不要走丟。",
+    "money": "省下的交通費可能會變成甜點。",
+    "travel": "迷路是隱藏版行程。"
+  },
+  {
+    "rank": "大吉",
+    "message": "今日有貴人相助，貴人就是你的旅伴。",
+    "love": "記得稱讚貴人。",
+    "money": "貴人不一定願意請客。",
+    "travel": "找路、拍照、提袋皆可求助貴人。"
+  },
+  {
+    "rank": "中吉",
+    "message": "今日宜擁抱取暖，暖暖包僅供備用。",
+    "love": "人體暖爐運勢旺盛。",
+    "money": "可節省部分暖暖包支出。",
+    "travel": "天氣再冷也要記得穿外套。"
+  },
+  {
+    "rank": "中吉",
+    "message": "今日適合買伴手禮，尤其是送給自己的。",
+    "love": "對方的禮物也不能忘。",
+    "money": "錢包開始感到不安。",
+    "travel": "請留意行李箱剩餘空間。"
+  },
+  {
+    "rank": "吉",
+    "message": "今日的步數，將成為明日的腿部痠痛。",
+    "love": "適合互相按摩。",
+    "money": "宜購買痠痛貼布。",
+    "travel": "坐下休息並不丟臉。"
+  },
+  {
+    "rank": "吉",
+    "message": "旅途中的每一次迷路，都在增加你的運動量。",
+    "love": "不要責怪負責導航的人。",
+    "money": "交通費與運動量可能同步增加。",
+    "travel": "地圖請轉到正確方向。"
+  },
+  {
+    "rank": "小凶",
+    "message": "今日恐有行李箱爆炸之兆。",
+    "love": "請勿把戰利品偷偷塞進對方行李。",
+    "money": "加購行李重量之機率上升。",
+    "travel": "宜學習收納技巧。"
+  },
+  {
+    "rank": "小凶",
+    "message": "今日容易與美食墜入愛河。",
+    "love": "旅伴恐成第三者。",
+    "money": "餐費有失控之虞。",
+    "travel": "不宜空腹經過商店街。"
+  },
+  {
+    "rank": "小凶",
+    "message": "神明算出你今日有破財之相，但你應該還是會買。",
+    "love": "撒嬌不會讓帳單消失。",
+    "money": "宜克制，惟成功機率不明。",
+    "travel": "遠離扭蛋機。"
+  },
+  {
+    "rank": "凶",
+    "message": "神明已盡力阻止你花錢，但顯然沒有成功。",
+    "love": "兩人都是購物共犯。",
+    "money": "錢包已向神明提出申訴。",
+    "travel": "遠離唐吉訶德，若無法遠離則自求多福。"
+  }
+];
+  const tasks = [
+  "對彼此說一句新年祝福。",
+  "給對方一個至少十秒鐘的擁抱。",
+  "說出三個喜歡對方的理由。",
+  "分享今天最開心的瞬間。",
+  "今天主動幫對方按摩五分鐘。",
+  "稱讚對方三次，而且不能重複。",
+  "偷偷寫一段話給對方，晚上再交換。",
+  "一起討論下一趟想去的國家。",
+  "對彼此說一件最近很感謝對方的事。",
+  "選一首歌，當作今天的旅行主題曲。",
+  "睡前一起回顧今天發生的三件好事。",
+  "替對方挑選一份小禮物。",
+  "分享一份甜點。",
+  "各自挑一款沒吃過的日本零食，交換試吃。",
+  "到便利商店幫對方挑一份宵夜。",
+  "用500日圓以內替對方挑一份小禮物。",
+  "一起用日文說出「あけましておめでとう」。",
+  "猜拳決定下一間要逛的店。",
+  "互相模仿對方平常的口頭禪。",
+  "一起拍一張故意很醜的合照。",
+  "今天由猜拳輸的人負責找路。",
+  "挑戰用日文完成一次簡單的點餐。",
+  "猜拳輸的人請對方喝飲料。",
+  "各自尋找一個長得很像對方的可愛商品。",
+  "猜猜對方此刻最想吃什麼，猜對就一起去吃。"
+];
   const torii = '<svg class="tx-torii" viewBox="0 0 160 78" aria-hidden="true"><circle cx="80" cy="33" r="28" fill="var(--sun)" opacity=".12"/><g fill="none" stroke="var(--sun)" stroke-width="6" stroke-linecap="round"><path d="M35 18q45 11 90 0M42 34h76M54 26l-3 45M106 26l3 45"/></g><path d="M32 14q48 10 96 0" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/><path d="M80 23v11" stroke="var(--gold)" stroke-width="5"/></svg>';
 
   const passport = K.mountSection('journal', '集章護照', 'OUR LITTLE TRAVEL PASSPORT');
@@ -1952,8 +2074,8 @@ try {
   const playBody = document.createElement('div');
   playBody.innerHTML = `
     <div class="tx-two-cards">
-      <div class="card tx-card tx-fortune-card">${torii}<p class="tx-eyebrow">小嚕神社・御神籤</p><div id="tx-fortune-result" aria-live="polite"></div><button type="button" id="tx-draw-fortune" class="tx-button tx-primary">抽今日御神籤</button><p class="tx-muted tx-small">每日一籤，以日本時間換日。給旅行添一點小樂趣。</p></div>
-      <div class="card tx-card tx-task-card"><div class="tx-capsule" aria-hidden="true"><span>✦</span></div><p class="tx-eyebrow">旅行扭蛋機</p><h3>今天一起做一件小事</h3><div id="tx-task-result" aria-live="polite"></div><button type="button" id="tx-draw-task" class="tx-button tx-primary">轉動今日扭蛋</button><label id="tx-task-check-label" class="tx-check" hidden><input id="tx-task-complete" type="checkbox"><span>我們完成這個小任務了</span></label><p class="tx-muted tx-small">一天一個小任務，慢慢累積你們的回憶。</p></div>
+      <div class="card tx-card tx-fortune-card">${torii}<p class="tx-eyebrow">小嚕神社・御神籤</p><div id="tx-fortune-result" aria-live="polite"></div><button type="button" id="tx-draw-fortune" class="tx-button tx-primary">抽御神籤</button><p class="tx-muted tx-small">不限次數，想抽就抽。給旅行添一點小樂趣。</p></div>
+      <div class="card tx-card tx-task-card"><div class="tx-capsule" aria-hidden="true"><span>✦</span></div><p class="tx-eyebrow">旅行扭蛋機</p><h3>今天一起做一件小事</h3><div id="tx-task-result" aria-live="polite"></div><button type="button" id="tx-draw-task" class="tx-button tx-primary">轉動扭蛋</button><label id="tx-task-check-label" class="tx-check" hidden><input id="tx-task-complete" type="checkbox"><span>我們完成這個小任務了</span></label><p class="tx-muted tx-small">不限次數，隨時抽取新的小任務。</p></div>
     </div>
     `;
   play.append(playBody);
@@ -1989,19 +2111,18 @@ try {
   }
 
   function renderFortuneAndTask() {
-    const today = K.dateJP();
-    const fi = K.state.fortune?.[today];
+    const fi = K.state.shrineDraw?.fortune;
     const fortune = hasIndex(fi, fortunes) ? fortunes[fi] : null;
     $('tx-fortune-result').innerHTML = fortune ? `<p class="tx-fortune-rank">${fortune.rank}</p><p class="tx-fortune-message">${fortune.message}</p><dl class="tx-fortune-details"><dt>戀愛運</dt><dd>${fortune.love}</dd><dt>財運</dt><dd>${fortune.money}</dd><dt>旅行運</dt><dd>${fortune.travel}</dd></dl>` : '<h3>今天的好運，等你來抽。</h3><p class="tx-muted">輕輕抽一籤，帶著一句祝福出發。</p>';
-    $('tx-draw-fortune').disabled = !!fortune;
-    $('tx-draw-fortune').textContent = fortune ? '今日已抽籤，明天再來' : '抽今日御神籤';
-    const ti = K.state.tasks?.[today];
+    $('tx-draw-fortune').disabled = false;
+    $('tx-draw-fortune').textContent = fortune ? '再抽一次御神籤' : '抽御神籤';
+    const ti = K.state.shrineDraw?.task;
     const chosen = hasIndex(ti, tasks);
-    $('tx-task-result').innerHTML = chosen ? `<p class="tx-task-text">${esc(tasks[ti])}</p><p class="tx-muted tx-small">${today} 的小任務</p>` : '<p class="tx-muted">一張合照、一份甜點，或一句只想對你說的話。</p>';
-    $('tx-draw-task').disabled = chosen;
-    $('tx-draw-task').textContent = chosen ? '今日扭蛋已開啟' : '轉動今日扭蛋';
+    $('tx-task-result').innerHTML = chosen ? `<p class="tx-task-text">${esc(tasks[ti])}</p><p class="tx-muted tx-small">這次的小任務</p>` : '<p class="tx-muted">一張合照、一份甜點，或一句只想對你說的話。</p>';
+    $('tx-draw-task').disabled = false;
+    $('tx-draw-task').textContent = chosen ? '再轉一次扭蛋' : '轉動扭蛋';
     $('tx-task-check-label').hidden = !chosen;
-    $('tx-task-complete').checked = !!K.state.taskDone?.[today];
+    $('tx-task-complete').checked = !!K.state.shrineDraw?.done;
   }
 
   function renderMemories() {
@@ -2028,24 +2149,19 @@ try {
     if (postcard && !postcard.open) postcard.showModal();
   });
   $('tx-draw-fortune').addEventListener('click', () => {
-    const today = K.dateJP();
-    if (hasIndex(K.state.fortune?.[today], fortunes)) return;
-    if (K.save(state => { state.fortune ??= {}; state.fortune[today] = randomIndex(fortunes.length); })) {
+    if (K.save(state => { state.shrineDraw ??= {}; state.shrineDraw.fortune = randomIndex(fortunes.length); })) {
       renderFortuneAndTask();
-      K.notify('今日的祝福，已收進手帳。');
+      K.notify('這次的御神籤，已收進手帳。');
     }
   });
   $('tx-draw-task').addEventListener('click', () => {
-    const today = K.dateJP();
-    if (hasIndex(K.state.tasks?.[today], tasks)) return;
-    if (K.save(state => { state.tasks ??= {}; state.tasks[today] = randomIndex(tasks.length); })) renderFortuneAndTask();
+    if (K.save(state => { state.shrineDraw ??= {}; state.shrineDraw.task = randomIndex(tasks.length); state.shrineDraw.done = false; })) renderFortuneAndTask();
   });
   $('tx-task-complete').addEventListener('change', event => {
-    const today = K.dateJP();
-    if (!hasIndex(K.state.tasks?.[today], tasks)) return;
+    if (!hasIndex(K.state.shrineDraw?.task, tasks)) return;
     const value = event.target.checked;
-    if (!K.save(state => { state.taskDone ??= {}; state.taskDone[today] = value; })) event.target.checked = !value;
-    else K.notify(value ? '今天的小任務完成了 ♡' : '已更新小任務狀態。');
+    if (!K.save(state => { state.shrineDraw ??= {}; state.shrineDraw.done = value; })) event.target.checked = !value;
+    else K.notify(value ? '這次的小任務完成了 ♡' : '已更新小任務狀態。');
   });
 
   function buildReview() {
@@ -2224,7 +2340,7 @@ try {
   const notes=T.find(tab=>tab[2].some(([,id])=>id==='notice'));
   if(notes)notes[2].sort((a,b)=>['culture','notice','cost'].indexOf(a[1])-['culture','notice','cost'].indexOf(b[1]));
   if(document.getElementById('journal')){
-    const journal=['旅行手帳',ic('<path d="M5 4h14v16H5zM8 4v16M11 8h5M11 12h5"/>'),[['集章護照','journal'],['兩人神社','play']].filter(([,id])=>document.getElementById(id))];
+    const journal=['旅行手帳',ic('<path d="M5 4h14v16H5zM8 4v16M11 8h5M11 12h5"/>'),[['兩人神社','play'], ['集章護照','journal']].filter(([,id])=>document.getElementById(id))];
     T.splice(notes?T.indexOf(notes):T.length,0,journal);
   }
   if(document.getElementById('apps')){
