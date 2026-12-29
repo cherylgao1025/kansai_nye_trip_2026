@@ -337,10 +337,12 @@ h2:before{width:26px;height:26px;background-image:none}
 <div class="card"><b class="serif">去程 12/31（四）・Peach 樂桃</b><div class="fl"><div><b>09:40</b><i>TPE 桃園</i></div><hr><i>2h30m</i><hr><div><b>13:10</b><i>KIX 關西 T2</i></div></div></div>
 <div class="card"><b class="serif">回程 1/4（一）・Peach 樂桃</b><div class="fl"><div><b>15:25</b><i>KIX 關西 T2</i></div><hr><i>3h30m</i><hr><div><b>17:55</b><i>TPE 桃園</i></div></div><p style="font-size:12px;color:var(--sub);margin:8px 0 0">日本時間比台灣快 1 小時，航班時間皆為當地時間。</p></div>
 <div id="stay"><h2>住宿資訊</h2><p class="en">STAY</p>
-<div class="card in2"><h3 style="margin:0 0 8px">レジデンス難波東 304</h3>
-<dl><dt>地址</dt><dd>〒542-0071 大阪府大阪市中央区道頓堀1丁目東6-24</dd><dt>入住</dt><dd>12/31 16:00 後・無鑰匙自助入住</dd><dt>退房</dt><dd>1/4 11:00 前</dd><dt>房型</dt><dd>3 樓私人公寓・1 雙人床＋2 雙人沙發床</dd><dt>交通</dt><dd>日本橋站步行 3 分・道頓堀 2 分・黑門市場 5–10 分・難波站 9–15 分</dd><dt>設備</dt><dd>免費便攜 Wi-Fi、空調暖氣、浴缸、浴室烘乾機、廚房、洗浴用品、毛巾</dd></dl>
-<div class="box">附近有 24 小時超市；車站有投幣置物櫃。房東可提供 JR 難波站後方行李寄存，須確認新年期間是否開放。</div>
-<a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%E5%A4%A7%E9%98%AA%E5%B8%82%E4%B8%AD%E5%A4%AE%E5%8C%BA%E9%81%93%E9%A0%93%E5%A0%80%EF%BC%91%E4%B8%81%E7%9B%AE%E6%9D%B1%EF%BC%96-24">在 Google Maps 開啟</a></div></div></section>
+<div class="card in2"><h3 style="margin:0 0 8px">レジデンス難波東</h3>
+<dl><dt>地址</dt><dd>〒542-0071 大阪府大阪市中央区道頓堀1丁目東6-24</dd><dt>入住</dt><dd>12/31 16:00 後・鑰匙盒自助入住</dd><dt>退房</dt><dd>1/4 11:00 前</dd><dt>房型</dt><dd>3 樓私人公寓・1 雙人床＋2 雙人沙發床</dd><dt>交通</dt><dd>日本橋站步行 3 分・道頓堀 2 分・黑門市場 5–10 分・難波站 9–15 分</dd><dt>設備</dt><dd>Wi-Fi（連線資料見房東訊息）、空調暖氣、浴缸、浴室烘乾機、廚房、洗浴用品、毛巾</dd></dl>
+<div class="box"><b>提前抵達｜入口寄物</b><br>11:00–16:00 清潔中。入口有投幣置物櫃，請保留印有 QR Code 的收據並拍照備份，付款時可用。</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px"><a class="map" target="_blank" rel="noopener noreferrer" href="https://goo.gl/maps/i9jFzqMdimJUt9NYA">Google 地圖</a><a class="map" target="_blank" rel="noopener noreferrer" href="https://yahoo.jp/ULJEbg">Yahoo 地圖</a><a class="map" target="_blank" rel="noopener noreferrer" href="https://t.ly/DCmt8">日本橋站路線</a><a class="map" target="_blank" rel="noopener noreferrer" href="https://d.kuku.lu/gzcgcj7dg">公寓外觀</a></div>
+<details open><summary>入住取鑰匙</summary><p>進門後看右側牆面，依房東訊息核對 For Guest 房號與密碼。取出鑰匙後，立即將數字轉回 0000。</p></details>
+<details><summary>退房、垃圾與費用</summary><p>垃圾放到一樓大樓外的垃圾桶。11:00 前把鑰匙放回原盒，數字轉回 0000。未經同意延遲退房每小時 ¥3,000。遺失鑰匙需付 ¥30,000，可能無法立即補發。</p></details></div></div></section>
 <div id="days"></div>
 
 <section id="cost"><h2>交通費用預估</h2><p class="en">TRANSPORT BUDGET・每人・日圓</p>
@@ -410,9 +412,15 @@ D.find(d=>d.id==='d3').sp.push(['燒烤店：忍鬨','焼肉 忍鬨 大阪','大
 
 D.find(d=>d.id==='d3').sp.push(['lululemon','lululemon','',null,'小嚕想逛的'],['mont-bell','mont-bell','',null,'小嚕想逛的']);
 
-function foodSpot(s){return /^(年越蕎麥麵|大阪串炸|元喜神|中谷堂|燒烤店)/.test(s[0]);}
+D[0].sp.push(['蟹道樂・道頓堀中店','かに道楽 道頓堀中店','跨年前晚餐候選｜11:30–22:00，元旦休。冬季會席每人 ¥7,480 起，指定松葉蟹與帝王蟹需另詢當日進貨及價格。<br>尚未訂位 · 06-6211-1633','booking.ebica.jp/webrsv/search/e014006701/3149'],['男女川・本町橋','お魚処 男女川 大阪市中央区本町橋6-16','想吃有產地標籤的松葉蟹可先問這間。另有活帝王蟹。17:00–22:00，不定休。跨年營業、雙蟹價格及座位請電話確認。<br>06-6232-8180','osaka-minanogawa.com/menu/namauni/']);
+D[1].sp.push(['蟹吉 PREMIUM・難波道頓堀','蟹吉 PREMIUM なんば道頓堀','元旦串炸晚餐的替代選項｜帝王蟹炭烤 ¥7,700 ＋整隻水煮雪蟹 ¥15,400，兩道共 ¥23,100。雪蟹未標明松葉蟹產地。12/29 查詢日曆可預約，兩人時段待確認。<br>06-6755-8380','www.hotpepper.jp/strJ003648520/yoyaku/']);
+D[0].sp.push(['つじ田・濃厚沾麵','つじ田 心斎橋店','同事推薦「每次去日本都會吃！」逛心齋橋時可以順路去南船場 3-9-5。跨年營業時間待確認。<br><a class="map" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=つじ田+つけ麺">搜尋附近分店</a>','tsukemen-tsujita.com/shop/']);
+D[1].sp.push(['牛カツ・炸牛排','牛カツ 難波 日本橋 大阪','Sylvia 推薦。還沒指定店家，回難波時可用地圖比較附近的炸牛排店。']);
+D[2].sp.push(['新宿燒肉・牛舌的檸檬','新宿焼肉 牛たんの檸檬 大阪本店','Sylvia 分享，Threads 上很多人推薦厚切牛舌定食。從奈良回來可在近鐵日本橋站下車，店在千日前 2-5-2 一樓。尚未訂位。','www.tablecheck.com/ja/beeflemon-nanba']);
+D[3].sp.push(['中村商店・京都拉麵小路店','中村商店 京都拉麺小路','Sylvia 轉推，克勞斯大大強烈推薦！若有到京都站，往車站大樓大階梯南側 10 樓走。平常 11:00–22:00，最後點餐 21:30，新年時段待確認。','www.kyoto-station-building.co.jp/restaurant_cafe/119/']);
+function foodSpot(s){return /^(つじ田|牛カツ|新宿燒肉|中村商店|蟹道樂|男女川|蟹吉|年越蕎麥麵|大阪串炸|元喜神|中谷堂|燒烤店)/.test(s[0]);}
 document.getElementById('ovg').innerHTML=D.map(d=>`<a class="card ov" href="#${d.id}"><b>DAY ${d.n}｜${d.date}</b><h3>${d.t}</h3><p>${d.ov}</p></a>`).join('');
-document.getElementById('days').innerHTML=D.map(d=>`<section class="day" id="${d.id}"><div class="num">0${d.n}</div><div class="dt2">DAY ${d.n}｜${d.date}</div><h2>${d.t}</h2>${d.bg?`<span class="badge">${d.bg}</span>`:''}<p>${d.th}</p><div class="card daily-timeline-card"><h3>行程時間軸</h3><ul class="tl">${d.tl.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul></div><div class="card in2 daily-spot-card"><h3>景點</h3>${d.sp.filter(s=>!foodSpot(s)).map(s=>`<details${s[4]?' open':''}><summary><div>${s[0]}<span>${s[4]||s[1]}</span></div></summary>${s[2]?`<p>${s[2]}</p>`:''}<a class="map" target="_blank" rel="noopener" href="${M(s[1])}">地圖</a>${s[3]?` <a class="map" target="_blank" rel="noopener" href="https://${s[3]}">官網</a>`:''}</details>`).join('')}</div><div class="card in2 daily-spot-card"><h3>美食</h3>${d.sp.filter(foodSpot).map(s=>`<details><summary><div>${s[0]}<span>${s[1]}</span></div></summary><p>${s[2]}</p><a class="map" target="_blank" rel="noopener" href="${M(s[1])}">地圖</a>${s[3]?` <a class="map" target="_blank" rel="noopener" href="https://${s[3]}">官網</a>`:''}</details>`).join('')}<div class="daily-food-editor" id="food-${d.id}"><h4>想吃清單</h4><div class="daily-food-list" id="foodl-${d.id}"></div></div></div><div class="box"><strong>交通</strong><br>${d.tr.replace(/\n/g,'<br>')}</div><div class="box"><strong>備忘</strong> ${d.no}</div></section>`).join('');
+document.getElementById('days').innerHTML=D.map(d=>`<section class="day" id="${d.id}"><div class="num">0${d.n}</div><div class="dt2">DAY ${d.n}｜${d.date}</div><h2>${d.t}</h2>${d.bg?`<span class="badge">${d.bg}</span>`:''}<p>${d.th}</p><div class="card daily-timeline-card"><h3>行程時間軸</h3><ul class="tl">${d.tl.map(x=>`<li><b>${x[0]}</b>${x[1]}</li>`).join('')}</ul></div><div class="card in2 daily-spot-card"><h3>景點</h3>${d.sp.filter(s=>!foodSpot(s)).map(s=>`<details${s[4]?' open':''}><summary><div>${s[0]}<span>${s[4]||s[1]}</span></div></summary>${s[2]?`<p>${s[2]}</p>`:''}<a class="map" target="_blank" rel="noopener" href="${M(s[1])}">地圖</a>${s[3]?` <a class="map" target="_blank" rel="noopener" href="https://${s[3]}">${/^(蟹道樂|蟹吉|新宿燒肉)/.test(s[0])?"查空位":"官網"}</a>`:''}</details>`).join('')}</div><div class="card in2 daily-spot-card"><h3>美食</h3>${d.sp.filter(foodSpot).map(s=>`<details><summary><div>${s[0]}<span>${s[1]}</span></div></summary><p>${s[2]}</p><a class="map" target="_blank" rel="noopener" href="${M(s[1])}">地圖</a>${s[3]?` <a class="map" target="_blank" rel="noopener" href="https://${s[3]}">${/^(蟹道樂|蟹吉|新宿燒肉)/.test(s[0])?"查空位":"官網"}</a>`:''}</details>`).join('')}<div class="daily-food-editor" id="food-${d.id}"><h4>想吃清單</h4><div class="daily-food-list" id="foodl-${d.id}"></div></div></div><div class="box"><strong>交通</strong><br>${d.tr.replace(/\n/g,'<br>')}</div><div class="box"><strong>備忘</strong> ${d.no}</div></section>`).join('');
 const skyTrigger = document.getElementById('sky-trigger');
 skyTrigger.addEventListener('click', () => {
   const night = skyTrigger.closest('.hero').classList.toggle('is-night');
@@ -539,7 +547,7 @@ function ck(el,key,items){
   document.getElementById(el).innerHTML=items.map((t,i)=>`<li><label><input type="checkbox" data-i="${i}" ${s[i]?'checked':''}><span>${t}</span></label></li>`).join('');
   document.getElementById(el).onchange=e=>{s[e.target.dataset.i]=e.target.checked;writeState(key,s);};
 }
-ck('todol','kx-todo',['大阪天滿宮 12/31 年末祭典完整時間','天滿宮元旦巫女神樂奉納時間','大阪 Metro 跨年夜是否延長營運','住吉大社 2027 獅子舞時間','五大力石是否開放拾取','住吉大社元始祭觀禮方式','元喜神 1/2、1/3 營業時間','奈良冬季鹿寄せ日期','八坂神社 1/3 歌牌始式時間與觀禮方式','京都、大阪、奈良降雪預報','黑門市場新年營業時間','心齋橋與百貨新年營業時間','中谷堂新年營業時間','Airbnb 自助入住密碼','Airbnb 是否有電梯','房東行李寄存營業時間','樂桃航空行李額度','Visit Japan Web 入境資料','旅遊平安險與不便險','網路與便攜式 Wi-Fi 使用方式']);
+ck('todol','kx-todo',['大阪天滿宮 12/31 年末祭典完整時間','天滿宮元旦巫女神樂奉納時間','大阪 Metro 跨年夜是否延長營運','住吉大社 2027 獅子舞時間','五大力石是否開放拾取','住吉大社元始祭觀禮方式','元喜神 1/2、1/3 營業時間','奈良冬季鹿寄せ日期','八坂神社 1/3 歌牌始式時間與觀禮方式','京都、大阪、奈良降雪預報','黑門市場新年營業時間','心齋橋與百貨新年營業時間','中谷堂新年營業時間','離線保存房東取鑰與 Wi-Fi 資料','Airbnb 是否有電梯','入口寄物櫃 QR Code 收據拍照備份','樂桃航空行李額度','Visit Japan Web 入境資料','旅遊平安險與不便險','網路與便攜式 Wi-Fi 使用方式']);
 
 // Main tabs with icons; 總覽 (ov) nested as a child tab under 每日行程; 每日行程 (ov) default
 const ic=p=>`<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
