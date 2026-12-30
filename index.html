@@ -256,7 +256,17 @@ h2:before{width:26px;height:26px;background-image:none}
 .day .daily-spot-card details p{margin-bottom:1px}
 .day .daily-spot-card details a.map{margin-top:0;vertical-align:top}
 </style>
-</head>
+<style>
+.day .dt2{display:flex;align-items:center;flex-wrap:wrap;letter-spacing:.02em;gap:2px}
+.dt2 .wx-mini{margin-left:auto;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:13px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;line-height:1.4;letter-spacing:0;cursor:pointer;min-height:44px;padding:5px 9px;text-align:left}
+.wx-mini small{display:block;font-size:11px;color:var(--sub)}
+.wx-mini b{font-size:18px;font-weight:400}
+.wx-mini:after{content:'⌄';color:var(--sub)}
+.wx-mini[aria-expanded=true]:after{content:'⌃'}
+.day .wx-extra[hidden]{display:none}
+.day .wx-extra{margin:10px 0;padding:12px}
+@media(max-width:380px){.day .dt2{font-size:12px;letter-spacing:0}.dt2 .wx-mini{gap:4px;padding:4px 6px;font-size:12px}}
+</style></head>
 <body>
 <nav id="nav"></nav>
 <header class="hero" id="top">
@@ -1754,10 +1764,27 @@ try {
   }
 
   function addWeather(host, day, index) {
-    const disclosure = make('details', 'tx-day-disclosure');
+    const disclosure = make('div', 'tx wx-extra card');
     const cityId = 'tx-weather-city-' + day.id;
-    disclosure.innerHTML = '<summary><span>天氣與穿搭</span></summary><div class="tx-day-content"><label class="tx-weather-city" for="' + cityId + '">查詢城市<select id="' + cityId + '">' + Object.keys(cities).map(city => '<option' + (city === defaultCities[index] ? ' selected' : '') + '>' + city + '</option>').join('') + '</select></label><div class="tx-weather-actions"><button type="button" class="tx-button" data-tx-weather="current">查目前天氣</button><button type="button" class="tx-button tx-button-soft" data-tx-weather="trip">查 ' + esc(day.date) + ' 預報</button></div><div class="tx-weather-output" role="status" aria-live="polite"><p>可查目前天氣；旅行當日預報在接近出發時提供。</p></div><p class="tx-weather-credit">天氣資料：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 以日本時間顯示。降雪量以公分表示，並非降雪機率。</p></div>';
-    host.append(disclosure);
+    disclosure.innerHTML = '<div class="tx-day-content"><label class="tx-weather-city" for="' + cityId + '">查詢城市<select id="' + cityId + '">' + Object.keys(cities).map(city => '<option' + (city === defaultCities[index] ? ' selected' : '') + '>' + city + '</option>').join('') + '</select></label><div class="tx-weather-actions"><button type="button" class="tx-button" data-tx-weather="current">查目前天氣</button><button type="button" class="tx-button tx-button-soft" data-tx-weather="trip">查 ' + esc(day.date) + ' 預報</button></div><div class="tx-weather-output" role="status" aria-live="polite"><p>可查目前天氣；旅行當日預報在接近出發時提供。</p></div><p class="tx-weather-credit">天氣資料：<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> · 以日本時間顯示。降雪量以公分表示，並非降雪機率。</p></div>';
+    const row = host.querySelector('.dt2');
+    const mini = make('button','wx-mini');
+    mini.type='button';
+    disclosure.id='wx-'+day.id;
+    disclosure.hidden=true;
+    mini.setAttribute('aria-controls',disclosure.id);
+    mini.setAttribute('aria-expanded','false');
+    mini.addEventListener('click',()=>{
+      disclosure.hidden=!disclosure.hidden;
+      mini.setAttribute('aria-expanded',String(!disclosure.hidden));
+    });
+    row.append(mini);
+    row.after(disclosure);
+    function badge(city, label, icon='☁️', info=''){
+      mini.innerHTML='<b aria-hidden="true">'+icon+'</b><span><small>'+esc(city+' '+info)+'</small>'+esc(label)+'</span>';
+      mini.setAttribute('aria-label',city+' '+info+' '+label+'，天氣與穿搭');
+    }
+    badge(defaultCities[index],'查看預報');
     const citySelect = disclosure.querySelector('select');
     const output = disclosure.querySelector('.tx-weather-output');
     const buttons = Array.from(disclosure.querySelectorAll('[data-tx-weather]'));
@@ -1775,6 +1802,7 @@ try {
       const date = mode === 'trip' ? K.dayDate(index) : K.dateJP();
       const gap = Math.round((Date.parse(date) - Date.parse(K.dateJP())) / DAY_MS);
       if (mode === 'trip' && (gap < 0 || gap > 15)) {
+        badge(city,gap<0?'日期已過':'尚未開放');
         if (gap < 0) output.textContent = '此旅行日期已過，這裡不提供歷史天氣。仍可查詢目前天氣。';
         else {
           const opens = new Date(Date.parse(date) - 15 * DAY_MS).toISOString().slice(0, 10);
@@ -1794,7 +1822,7 @@ try {
       output.setAttribute('aria-busy', 'true');
       output.textContent = '正在查詢' + city + '的天氣…';
       try {
-        const params = new URLSearchParams({ latitude: String(cities[city].latitude), longitude: String(cities[city].longitude), timezone: 'Asia/Tokyo', temperature_unit: 'celsius', daily: 'temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max,snowfall_sum' });
+        const params = new URLSearchParams({ latitude: String(cities[city].latitude), longitude: String(cities[city].longitude), timezone: 'Asia/Tokyo', temperature_unit: 'celsius', daily: 'weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_probability_max,snowfall_sum' });
         if (mode === 'current') { params.set('current', 'temperature_2m,apparent_temperature,weather_code'); params.set('forecast_days', '1'); }
         else { params.set('start_date', date); params.set('end_date', date); }
         const response = await fetch('https://api.open-meteo.com/v1/forecast?' + params.toString(), { signal: controller.signal, credentials: 'omit' });
@@ -1818,6 +1846,7 @@ try {
         }
       }
     }));
+    buttons.find(b=>b.dataset.txWeather==='trip').click();
     function renderWeather(data, city, mode, date, fetchedAt) {
       const d = data.daily;
       const i = d.time.indexOf(date);
@@ -1825,6 +1854,12 @@ try {
       const low = get('temperature_2m_min'), high = get('temperature_2m_max'), feels = get('apparent_temperature_min');
       if (!finite(low) && !finite(high)) { output.textContent = '目前缺少此日完整預報，請稍後再查詢。'; return; }
       const chance = get('precipitation_probability_max'), snow = get('snowfall_sum');
+      if(mode==='trip'){
+        const code=get('weather_code');
+        const icon=code===0?'☀️':code===1||code===2?'🌤️':code===3?'☁️':code===45||code===48?'🌫️':code>=95?'⛈️':[71,73,75,77,85,86].includes(code)?'❄️':code>=51?'🌧️':'☁️';
+        const temp=v=>finite(v)?Math.round(v):'–';
+        badge(city,temp(low)+'–'+temp(high)+'°C',icon,finite(chance)?'降水 '+Math.round(chance)+'%':'');
+      }
       let headline = city + ' · ' + date;
       let temperature = showNumber(low, '°') + ' — ' + showNumber(high, '°C');
       let currentDescription = '全天溫度範圍';
@@ -1977,10 +2012,10 @@ try {
     const tools = make('div', 'card tx tx-day-tools');
     tools.id = 'tx-tools-' + day.id;
     tools.dataset.txDailyReady = '';
-    tools.innerHTML = '<h3>旅途小工具</h3><p class="tx-muted">查看天氣，把今天寫進旅行日記。</p>';
+    tools.innerHTML = '<h3>旅途小工具</h3><p class="tx-muted">把今天寫進旅行日記。</p>';
     section.append(tools);
     if(day.id==='d4') section.append(document.getElementById('snow'));
-    addWeather(tools, day, index);
+    addWeather(section, day, index);
     const refreshDiary = addDiary(tools, day);
     dayViews.push(() => { refreshChecks(); refreshDiary(); });
   });
